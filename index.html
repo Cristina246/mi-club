@@ -274,76 +274,98 @@ footer {background: #111; color: #fff; text-align: center; padding: 15px 0; font
       </div>
     </section>
 <!-- ========================================== -->
-<!-- 5. MISIONES (PRESENTACIÓN BILINGÜE Y NIVELES) -->
-<!-- ========================================== -->
-<section id="Misiones" style="padding: 60px 20px; background-color: #f9f9f9;">
-  <h2 data-es="Misiones" data-en="Our Classes">Misiones</h2>
-
-  <!-- VÍDEOS DE PRESENTACIÓN DE MISIONES (BILINGÜE) -->
-  <div style="max-width: 800px; margin: 0 auto 30px auto; text-align: center;">
-    <h3>PRESENTACIÓN DE MISIONES</h3>
-    <div class="video-container">
-      <iframe
-        data-es="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es"
-        data-en="https://www.youtube-nocookie.com/embed/1Dbxeaacw-A?cc_load_policy=1&hl=en&cc_lang_pref=en"
-        src="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es"
-        allowfullscreen>
-      </iframe>
-    </div>
-  </div>
-
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto;">
-    <!-- 1. Vídeo Indio Americano -->
-    <div style="background: #222; padding: 12px; border-radius: 8px;">
-      <h3 style="font-size: 1.1rem; margin-bottom: 10px; color: #fff;" data-es="Vídeo Indio Americano" data-en="Native American Video">Vídeo Indio Americano</h3>
-      <div class="video-container">
-        <iframe src="https://www.youtube-nocookie.com/embed/pzmE3b3XUuU?cc_load_policy=1&hl=en&cc_lang_pref=en" allowfullscreen></iframe>
+  <!-- NIVELES (ARRIBA) -->
+  <!-- ========================================== -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto 35px auto;">
+    <!-- Nivel 1 -->
+    <div class="video-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+        <p style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase; margin: 0;">PRIMERA MISIÓN</p>
+        <div style="display: flex; gap: 6px;" data-idioma-tarjeta>
+          <button type="button" data-lang-btn="es" onclick="cambiarVideoTarjeta(this, 'es')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #2f3640; background: #2f3640; color: #fff; cursor: pointer;">ES</button>
+          <button type="button" data-lang-btn="en" onclick="cambiarVideoTarjeta(this, 'en')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #d4af37; background: #fff; color: #111; cursor: pointer;">EN</button>
+        </div>
       </div>
-    </div>
-    <!-- 2. Vídeo Pakal/Pieza01 -->
-    <div style="background: #222; padding: 12px; border-radius: 8px;">
-      <h3 style="font-size: 1.1rem; margin-bottom: 10px; color: #fff;" data-es="Vídeo Pakal/Pieza01" data-en="Pakal Video">Vídeo Pakal/Pieza01</h3>
+      <h3 data-es="Nivel 1" data-en="Level 1" style="margin-top: 0;">Nivel 1</h3>
       <div class="video-container">
         <iframe
-          data-es="https://www.youtube-nocookie.com/embed/ZatXSkgObXU?cc_load_policy=1&hl=es&cc_lang_pref=es"
-          data-en="https://www.youtube-nocookie.com/embed/BqmQSgwPvtQ?cc_load_policy=1&hl=en&cc_lang_pref=en"
-          src="https://www.youtube-nocookie.com/embed/ZatXSkgObXU?cc_load_policy=1&hl=es&cc_lang_pref=es"
+          data-es="https://www.youtube-nocookie.com/embed/-KY236gVIpU?cc_load_policy=1&hl=es&cc_lang_pref=es"
+          data-en="https://www.youtube-nocookie.com/embed/UyNA4F6OxvE?cc_load_policy=1&hl=en&cc_lang_pref=en"
+          src="https://www.youtube-nocookie.com/embed/-KY236gVIpU?cc_load_policy=1&hl=es&cc_lang_pref=es"
           allowfullscreen>
         </iframe>
       </div>
     </div>
-    <!-- 3. Vídeo Chalchiuhtlicue -->
-    <div style="background: #222; padding: 12px; border-radius: 8px;">
-      <h3 style="font-size: 1.1rem; margin-bottom: 10px; color: #fff;" data-es="Vídeo Chalchiuhtlicue" data-en="Chalchiuhtlicue Video">Vídeo Chalchiuhtlicue</h3>
-      <div class="video-container">
-        <iframe src="https://www.youtube-nocookie.com/embed/qLGJobG_atc?cc_load_policy=1&hl=en&cc_lang_pref=en" allowfullscreen></iframe>
-      </div>
-    </div>
-    <!-- 4. Vídeo El cargador del tiempo/pieza09 -->
-    <div style="background: #222; padding: 12px; border-radius: 8px;">
-      <h3 style="font-size: 1.1rem; margin-bottom: 10px; color: #fff;" data-es="Vídeo El cargador del tiempo" data-en="Time Loader Video">Vídeo El cargador del tiempo</h3>
-      <div class="video-container">
-        <iframe src="https://www.youtube-nocookie.com/embed/ZeNbY8yWT9o?cc_load_policy=1&hl=en&cc_lang_pref=en" allowfullscreen></iframe>
-      </div>
-    </div>
-  </div>
 
-  <!-- Título Separador: Me reconozco -->
-  <div style="text-align: center; margin: 40px 0 30px 0;">
-    <h2 data-es="Me reconozco" data-en="I recognize myself" style="color: #1a1a1a; font-size: 2.2rem; margin-bottom: 15px;">Me reconozco</h2>
-    <p style="font-size: 1.1rem; color: #555; max-width: 800px; margin: 0 auto; line-height: 1.6;">
-      <strong data-es="Dinámica pedagógica:" data-en="Pedagogical dynamic:">Dinámica pedagógica:</strong>
-      <span data-es="Toma los 4 Niveles. Cada artesanía te llevará a la conexión de historias, completando tu espejo conceptual denominado 'Me Reconozco'." data-en="Take the 4 craft classes. Each one will lead you to the connection of stories, completing your conceptual mirror called 'I Recognize Myself'.">
-        Toma los 4 Niveles. Cada artesanía te llevará a la conexión de historias, completando tu espejo conceptual denominado "Me Reconozco".
-      </span>
-    </p>
-  </div>
-
-  <!-- FILA 1: Historia Biológica e Historia Cultural -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 800px; margin: 0 auto 20px auto;">
+    <!-- Nivel 2 -->
     <div class="video-card">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
-        <p style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase; margin: 0;">PRIMERA MISIÓN - NIVEL 1</p>
+        <p style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase; margin: 0;">PRIMERA MISIÓN</p>
+        <div style="display: flex; gap: 6px;" data-idioma-tarjeta>
+          <button type="button" data-lang-btn="es" onclick="cambiarVideoTarjeta(this, 'es')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #2f3640; background: #2f3640; color: #fff; cursor: pointer;">ES</button>
+          <button type="button" data-lang-btn="en" onclick="cambiarVideoTarjeta(this, 'en')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #d4af37; background: #fff; color: #111; cursor: pointer;">EN</button>
+        </div>
+      </div>
+      <h3 data-es="Nivel 2" data-en="Level 2" style="margin-top: 0;">Nivel 2</h3>
+      <div class="video-container">
+        <iframe
+          data-es="https://www.youtube-nocookie.com/embed/FZO7w7Y_pVM?cc_load_policy=1&hl=es&cc_lang_pref=es"
+          data-en="https://www.youtube-nocookie.com/embed/BqmQSgwPvtQ?cc_load_policy=1&hl=en&cc_lang_pref=en"
+          src="https://www.youtube-nocookie.com/embed/FZO7w7Y_pVM?cc_load_policy=1&hl=es&cc_lang_pref=es"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Nivel 3 -->
+    <div class="video-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+        <p style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase; margin: 0;">PRIMERA MISIÓN</p>
+        <div style="display: flex; gap: 6px;" data-idioma-tarjeta>
+          <button type="button" data-lang-btn="es" onclick="cambiarVideoTarjeta(this, 'es')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #2f3640; background: #2f3640; color: #fff; cursor: pointer;">ES</button>
+          <button type="button" data-lang-btn="en" onclick="cambiarVideoTarjeta(this, 'en')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #d4af37; background: #fff; color: #111; cursor: pointer;">EN</button>
+        </div>
+      </div>
+      <h3 data-es="Nivel 3" data-en="Level 3" style="margin-top: 0;">Nivel 3</h3>
+      <div class="video-container">
+        <iframe
+          data-es="https://www.youtube-nocookie.com/embed/7JhTOmi05nY?cc_load_policy=1&hl=es&cc_lang_pref=es"
+          data-en="https://www.youtube-nocookie.com/embed/E38TBS7mjJI?cc_load_policy=1&hl=en&cc_lang_pref=en"
+          src="https://www.youtube-nocookie.com/embed/7JhTOmi05nY?cc_load_policy=1&hl=es&cc_lang_pref=es"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Nivel 4 -->
+    <div class="video-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+        <p style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase; margin: 0;">PRIMERA MISIÓN</p>
+        <div style="display: flex; gap: 6px;" data-idioma-tarjeta>
+          <button type="button" data-lang-btn="es" onclick="cambiarVideoTarjeta(this, 'es')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #2f3640; background: #2f3640; color: #fff; cursor: pointer;">ES</button>
+          <button type="button" data-lang-btn="en" onclick="cambiarVideoTarjeta(this, 'en')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #d4af37; background: #fff; color: #111; cursor: pointer;">EN</button>
+        </div>
+      </div>
+      <h3 data-es="Nivel 4" data-en="Level 4" style="margin-top: 0;">Nivel 4</h3>
+      <div class="video-container">
+        <iframe
+          data-es="https://www.youtube-nocookie.com/embed/lHir7eBFFkI?cc_load_policy=1&hl=es&cc_lang_pref=es"
+          data-en="https://www.youtube-nocookie.com/embed/X2xAvGmPqps?cc_load_policy=1&hl=en&cc_lang_pref=en"
+          src="https://www.youtube-nocookie.com/embed/lHir7eBFFkI?cc_load_policy=1&hl=es&cc_lang_pref=es"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- HISTORIAS (ABAJO) -->
+  <!-- ========================================== -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto;">
+    <!-- Historia Biológica -->
+    <div class="video-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+        <p style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase; margin: 0;">HISTORIA - NIVEL 1</p>
         <div style="display: flex; gap: 6px;" data-idioma-tarjeta>
           <button type="button" data-lang-btn="es" onclick="cambiarVideoTarjeta(this, 'es')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #2f3640; background: #2f3640; color: #fff; cursor: pointer;">ES</button>
           <button type="button" data-lang-btn="en" onclick="cambiarVideoTarjeta(this, 'en')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #d4af37; background: #fff; color: #111; cursor: pointer;">EN</button>
@@ -365,9 +387,10 @@ footer {background: #111; color: #fff; text-align: center; padding: 15px 0; font
       </p>
     </div>
 
+    <!-- Historia Cultural -->
     <div class="video-card">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
-        <p style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase; margin: 0;">PRIMERA MISIÓN - NIVEL 2</p>
+        <p style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase; margin: 0;">HISTORIA - NIVEL 2</p>
         <div style="display: flex; gap: 6px;" data-idioma-tarjeta>
           <button type="button" data-lang-btn="es" onclick="cambiarVideoTarjeta(this, 'es')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #2f3640; background: #2f3640; color: #fff; cursor: pointer;">ES</button>
           <button type="button" data-lang-btn="en" onclick="cambiarVideoTarjeta(this, 'en')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #d4af37; background: #fff; color: #111; cursor: pointer;">EN</button>
@@ -388,13 +411,11 @@ footer {background: #111; color: #fff; text-align: center; padding: 15px 0; font
         Conectamos con el legado de las naciones originarias de Norteamérica (Native Americans) y las civilizaciones prehispánicas para valorar el patrimonio de la tierra que habitamos.
       </p>
     </div>
-  </div>
 
-  <!-- FILA 2: Historia Familiar e Historia Personal -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto;">
+    <!-- Historia Familiar -->
     <div class="video-card">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
-        <p style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase; margin: 0;">PRIMERA MISIÓN - NIVEL 3</p>
+        <p style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase; margin: 0;">HISTORIA - NIVEL 3</p>
         <div style="display: flex; gap: 6px;" data-idioma-tarjeta>
           <button type="button" data-lang-btn="es" onclick="cambiarVideoTarjeta(this, 'es')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #2f3640; background: #2f3640; color: #fff; cursor: pointer;">ES</button>
           <button type="button" data-lang-btn="en" onclick="cambiarVideoTarjeta(this, 'en')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #d4af37; background: #fff; color: #111; cursor: pointer;">EN</button>
@@ -416,9 +437,10 @@ footer {background: #111; color: #fff; text-align: center; padding: 15px 0; font
       </p>
     </div>
 
+    <!-- Historia Personal -->
     <div class="video-card">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
-        <p style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase; margin: 0;">PRIMERA MISIÓN - NIVEL 4</p>
+        <p style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase; margin: 0;">HISTORIA - NIVEL 4</p>
         <div style="display: flex; gap: 6px;" data-idioma-tarjeta>
           <button type="button" data-lang-btn="es" onclick="cambiarVideoTarjeta(this, 'es')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #2f3640; background: #2f3640; color: #fff; cursor: pointer;">ES</button>
           <button type="button" data-lang-btn="en" onclick="cambiarVideoTarjeta(this, 'en')" style="padding: 3px 9px; font-size: 0.78rem; font-weight: bold; border-radius: 12px; border: 1px solid #d4af37; background: #fff; color: #111; cursor: pointer;">EN</button>
@@ -439,8 +461,9 @@ footer {background: #111; color: #fff; text-align: center; padding: 15px 0; font
         Comprendemos el legado de nuestros antepasados, conectando con nuestras propias emociones y rompiendo paradigmas para ser una mejor versión y dejar una huella local.
       </p>
     </div>
-  </div>  
-  <!-- SEGUNDA MISIÓN: MÁSCARAS DE FUERZA -->
+  </div>
+ 
+      <!-- SEGUNDA MISIÓN: MÁSCARAS DE FUERZA -->
   <div style="margin-top: 60px; border-top: 2px dashed #d4af37; padding-top: 40px;">
     <h3 style="text-align: center; color: #d4af37; font-size: 2.2rem; margin-bottom: 20px;" data-es="SEGUNDA MISIÓN: MÁSCARAS DE FUERZA" data-en="SECOND MISSION: MASKS OF STRENGTH">SEGUNDA MISIÓN: MÁSCARAS DE FUERZA</h3>
     <div style="max-width: 800px; margin: 0 auto 40px auto;">
