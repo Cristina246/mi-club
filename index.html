@@ -727,14 +727,102 @@ footer {background: #111; color: #fff; text-align: center; padding: 15px 0; font
   </section>
 
   <!-- 8. CONTACTO -->
-  <section id="contacto" style="padding: 60px 20px; text-align: center; background-color: #fff;">
-    <div style="max-width: 800px; margin: 0 auto;">
-      <h2 data-es="Contacto" data-en="Contact">Contacto</h2>
-      <p data-es="¿Tienes dudas o deseas adquirir nuestros kits educativos y piezas artesanales? Escríbenos." data-en="Do you have questions or want to purchase our educational kits and handcrafted pieces? Write to us." style="font-size: 1.2rem; color: #555; line-height: 1.6; margin-bottom: 25px;">¿Tienes dudas o deseas adquirir nuestros kits educativos y piezas artesanales? Escríbenos.</p>
-      <a href="#" data-es="Enviar Correo" data-en="Send Email" style="display: inline-block; background-color: #2f3640; color: white; padding: 12px 30px; text-decoration: none; font-weight: bold; border-radius: 30px; font-size: 1.1rem;">Enviar Correo</a>
-    </div>
-  </section>
+<section id="contacto" style="padding: 60px 20px; text-align: center; background-color: #fff;">
+  <div style="max-width: 800px; margin: 0 auto;">
+    <h2 data-es="Contacto" data-en="Contact">Contacto</h2>
+    <p data-es="¿Tienes dudas o deseas adquirir nuestros kits educativos y piezas artesanales? Escríbenos."
+       data-en="Do you have questions or want to purchase our educational kits and handcrafted pieces? Write to us."
+       style="font-size: 1.2rem; color: #555; line-height: 1.6; margin-bottom: 25px;">
+      ¿Tienes dudas o deseas adquirir nuestros kits educativos y piezas artesanales? Escríbenos.
+    </p>
 
+    <button id="btn-abrir-formulario"
+            type="button"
+            onclick="toggleFormularioContacto()"
+            data-es="Enviar Correo"
+            data-en="Send Email"
+            style="display: inline-block; background-color: #2f3640; color: white; padding: 12px 30px; border: none; font-weight: bold; border-radius: 30px; font-size: 1.1rem; cursor: pointer; transition: background 0.3s;"
+            onmouseover="this.style.background='#d4af37'; this.style.color='#111';"
+            onmouseout="this.style.background='#2f3640'; this.style.color='#fff';">
+      Enviar Correo
+    </button>
+
+    <!-- FORMULARIO INTERACTIVO OCULTO HASTA HACER CLIC -->
+    <div id="contenedor-formulario-contacto"
+         style="display: none; max-width: 540px; margin: 30px auto 0 auto; text-align: left; background: #fafafa; border: 1.5px solid #d4af37; border-radius: 12px; padding: 25px; box-shadow: 0 6px 18px rgba(0,0,0,0.08);">
+      <form id="form-contacto-colibri" onsubmit="enviarFormularioContacto(event)">
+        <div style="margin-bottom: 15px;">
+          <label for="contacto-nombre"
+                 data-es="Nombre"
+                 data-en="Name"
+                 style="display: block; font-weight: bold; margin-bottom: 6px; color: #222;">Nombre</label>
+          <input id="contacto-nombre"
+                 type="text"
+                 required
+                 style="width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+          <label for="contacto-correo"
+                 data-es="Tu Correo Electrónico"
+                 data-en="Your Email"
+                 style="display: block; font-weight: bold; margin-bottom: 6px; color: #222;">Tu Correo Electrónico</label>
+          <input id="contacto-correo"
+                 type="email"
+                 required
+                 style="width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 18px;">
+          <label for="contacto-mensaje"
+                 data-es="Mensaje (kits, misiones o talleres)"
+                 data-en="Message (kits, missions, or workshops)"
+                 style="display: block; font-weight: bold; margin-bottom: 6px; color: #222;">Mensaje (kits, misiones o talleres)</label>
+          <textarea id="contacto-mensaje"
+                    rows="4"
+                    required
+                    style="width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; resize: vertical; box-sizing: border-box;"></textarea>
+        </div>
+
+        <!-- COPIAR CORREO CON UN CLIC -->
+        <div style="margin-bottom: 18px; padding: 12px 14px; background: #ffffff; border: 1px dashed #d4af37; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <div style="font-size: 0.92rem; color: #333;">
+            <strong data-es="Correo directo:" data-en="Direct email:">Correo directo:</strong>
+            <span id="texto-correo-copiar" style="font-family: monospace; color: #1a1a1a;">clucolibri.2018@gmail.com</span>
+          </div>
+
+          <button id="btn-copiar-correo"
+                  type="button"
+                  onclick="copiarCorreoContacto()"
+                  data-es="📋 Copiar correo"
+                  data-en="📋 Copy email"
+                  style="background: #2f3640; color: #ffffff; border: none; padding: 7px 14px; border-radius: 20px; font-size: 0.88rem; font-weight: bold; cursor: pointer; transition: background 0.25s;">
+            📋 Copiar correo
+          </button>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap;">
+          <button type="button"
+                  onclick="toggleFormularioContacto(false)"
+                  data-es="Cancelar"
+                  data-en="Cancel"
+                  style="background: #e0e0e0; color: #222; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer;">
+            Cancelar
+          </button>
+          <button type="submit"
+                  data-es="Abrir Correo y Enviar"
+                  data-en="Open Mail & Send"
+                  style="background: #d4af37; color: #111; border: none; padding: 10px 24px; border-radius: 20px; font-weight: bold; cursor: pointer;">
+            Abrir Correo y Enviar
+          </button>
+        </div>
+      </form>
+
+      <p id="estado-formulario-contacto"
+         style="display: none; margin-top: 15px; margin-bottom: 0; font-size: 0.95rem; color: #2e7d32; font-weight: bold;"></p>
+    </div>
+  </div>
+</section>
  <!-- SECCIÓN GREMIOS ALIADOS -->
 <section id="gremios" class="section" style="padding: 60px 20px; max-width: 1000px; margin: 0 auto; background-color: #ffffff; color: #222222;">
   <h2 data-es="Gremios Aliados" data-en="Allied Guilds" style="color: #1a1a1a;">Gremios Aliados</h2>
