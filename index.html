@@ -274,100 +274,56 @@ footer {background: #111; color: #fff; text-align: center; padding: 15px 0; font
       </div>
     </section>
       
-<!-- ========================================== -->
-<!-- 5. MISIONES (DEBAJO DE MUSEO: INGLÉS Y ESPAÑOL) -->
+================= -->
+<!-- 5. MISIONES (SINCRONIZADO CON IDIOMA GENERAL) -->
 <!-- ========================================== -->
 <section id="Misiones" style="padding: 60px 20px; background-color: #f9f9f9;">
-  <h2 data-es="Misiones" data-en="Missions">Misiones</h2>
-
-  <!-- Debajo del título Misiones: cada video en su botón de idioma -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto 35px auto;">
-  <!-- Parte de Inglés -->
-  <div class="video-card" data-lang="en">
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
-      <span style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase;">MISIONES</span>
-      <button type="button" onclick="mostrarVideoMision('mision-en-video', 'https://www.youtube-nocookie.com/embed/1Dbxeaacw-A?cc_load_policy=1&hl=en&cc_lang_pref=en')" style="padding: 5px 12px; font-size: 0.82rem; font-weight: bold; border-radius: 14px; border: 1px solid #2f3640; background: #2f3640; color: #fff; cursor: pointer;">
-        Inglés 🇺🇸
-      </button>
-    </div>
-    <h3 data-es="Misiones (Inglés)" data-en="Missions (English)" style="margin-top: 0;">Missions (English)</h3>
-    <div class="video-container">
-      <iframe id="mision-en-video" src="https://www.youtube-nocookie.com/embed/1Dbxeaacw-A?cc_load_policy=1&hl=en&cc_lang_pref=en" allowfullscreen></iframe>
-    </div>
-  </div>
-
-  <!-- Parte de Español -->
-  <div class="video-card" data-lang="es">
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
-      <span style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase;">MISIONES</span>
-      <button type="button" onclick="mostrarVideoMision('mision-es-video', 'https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es')" style="padding: 5px 12px; font-size: 0.82rem; font-weight: bold; border-radius: 14px; border: 1px solid #d4af37; background: #2f3640; color: #fff; cursor: pointer;">
-        Español 🇲🇽
-      </button>
-    </div>
-    <h3 data-es="Misiones (Español)" data-en="Missions (Spanish)" style="margin-top: 0;">Misiones (Español)</h3>
-    <div class="video-container">
-      <iframe id="mision-es-video" src="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es" allowfullscreen></iframe>
+  <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+    <h2 data-es="Misiones" data-en="Missions" style="margin-bottom: 30px;">Misiones</h2>
+    
+    <!-- Contenedor del video que cambia según el idioma -->
+    <div class="video-card" style="display: inline-block; width: 100%; text-align: center;">
+      <h3 id="titulo-mision-dinamico" data-es="Misión en Español" data-en="Mission in English" style="margin-bottom: 15px; color: #2f3640;">Misión</h3>
+      <div class="video-container">
+        <iframe id="iframe-misiones-principal"
+          data-es="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es"
+          data-en="https://www.youtube-nocookie.com/embed/1Dbxeaacw-A?cc_load_policy=1&hl=en&cc_lang_pref=en"
+          src="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es"
+          allowfullscreen>
+        </iframe>
+      </div>
     </div>
   </div>
-</div>
+</section>
 
 <script>
-  function mostrarVideoMision(idVideo, enlace) {
-    const frame = document.getElementById(idVideo);
-    if (frame) {
-      frame.src = enlace;
+  // Función para actualizar el video de misiones según el idioma activo
+  function actualizarVideoMisiones() {
+    const iframe = document.getElementById('iframe-misiones-principal');
+    const titulo = document.getElementById('titulo-mision-dinamico');
+    if (!iframe || !titulo) return;
+
+    // Detectar el idioma actual (asumiendo que tu web usa la clase 'lang-en' o atributo en el HTML/body)
+    const esIngles = document.documentElement.classList.contains('lang-en') || document.body.classList.contains('lang-en') || window.location.href.includes('lang=en');
+    
+    if (esIngles) {
+      if (iframe.src !== iframe.getAttribute('data-en')) {
+        iframe.src = iframe.getAttribute('data-en');
+      }
+      titulo.innerText = titulo.getAttribute('data-en');
+    } else {
+      if (iframe.src !== iframe.getAttribute('data-es')) {
+        iframe.src = iframe.getAttribute('data-es');
+      }
+      titulo.innerText = titulo.getAttribute('data-es');
     }
   }
+
+  // Ejecutar al cargar la página y observar cambios si tu web usa un observer
+  window.addEventListener('DOMContentLoaded', actualizarVideoMisiones);
+  // Si tu botón de idioma ejecuta una función global, podemos integrarlo mejor si me dices su nombre
 </script>
-  
-<!-- ========================================== -->
-<!-- PRIMERA MISIÓN) -->
-<!-- ========================================== -->
-<section id="Misiones" style="padding: 60px 20px; background-color: #f9f9f9;">
-  <h2 data-es="PRIMERA MISIÓN" data-en="FIRST MISSION">PRIMERA MISIÓN</h2>
-
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto 35px auto;">
-    <!-- Botón y video de Español -->
-    <div class="video-card">
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
-        <span style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase;">PRIMERA MISIÓN</span>
-        <button type="button" onclick="mostrarVideoPrimeraMision('https://www.youtube.com/embed/JZ7CEx376UQ')" style="padding: 5px 12px; font-size: 0.82rem; font-weight: bold; border-radius: 14px; border: 1px solid #d4af37; background: #2f3640; color: #fff; cursor: pointer;">
-          Español 🇲🇽
-        </button>
-      </div>
-      <h3 data-es="Primera Misión (Español)" data-en="First Mission (Spanish)" style="margin-top: 0;">Primera Misión (Español)</h3>
-      <div class="video-container">
-        <iframe id="iframe-primera-mision-es" src="https://www.youtube.com/embed/JZ7CEx376UQ" allowfullscreen></iframe>
-      </div>
-    </div>
-
-    <!-- Botón y video de Inglés -->
-    <div class="video-card">
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
-        <span style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase;">PRIMERA MISIÓN</span>
-        <button type="button" onclick="mostrarVideoPrimeraMision('https://www.youtube.com/embed/eQX_woaSyD8')" style="padding: 5px 12px; font-size: 0.82rem; font-weight: bold; border-radius: 14px; border: 1px solid #2f3640; background: #2f3640; color: #fff; cursor: pointer;">
-          Inglés 🇺🇸
-        </button>
-      </div>
-      <h3 data-es="Primera Misión (Inglés)" data-en="First Mission (English)" style="margin-top: 0;">First Mission (English)</h3>
-      <div class="video-container">
-        <iframe id="iframe-primera-mision-en" src="https://www.youtube.com/embed/eQX_woaSyD8" allowfullscreen></iframe>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function mostrarVideoPrimeraMision(url) {
-      const frameEs = document.getElementById('iframe-primera-mision-es');
-      const frameEn = document.getElementById('iframe-primera-mision-en');
-      if (url.includes('JZ7CEx376UQ') && frameEs) {
-        frameEs.src = url;
-      } else if (url.includes('eQX_woaSyD8') && frameEn) {
-        frameEn.src = url;
-      }
-    }
-  </script>
-
+```
   <!-- ========================================== -->
   <!-- NIVELES (ARRIBA) -->
   <!-- ========================================== -->
