@@ -370,7 +370,56 @@ footer {background: #111; color: #fff; text-align: center; padding: 15px 0; font
     </div>
   </div>
 </div>
- 
+
+<!-- ========================================== -->
+<!-- TÍTULO GRANDE PRIMERA MISIÓN (UN SOLO VIDEO POR IDIOMA) -->
+<!-- ========================================== -->
+<div style="max-width: 720px; margin: 0 auto 35px auto;">
+  <h2 data-es="Primera Misión" data-en="First Mission" style="margin-bottom: 18px; color: #2f3640;">Primera Misión</h2>
+
+  <div class="video-card" style="text-align: center;">
+    <h3 id="titulo-primera-mision" data-es="Primera Misión (Español)" data-en="First Mission (English)" style="margin-top: 0; margin-bottom: 14px;">
+      Primera Misión (Español)
+    </h3>
+    <div class="video-container">
+      <iframe
+        id="iframe-primera-mision"
+        data-es="https://www.youtube.com/embed/JZ7CEx376UQ"
+        data-en="https://www.youtube.com/embed/eQX_woaSyD8"
+        src="https://www.youtube.com/embed/JZ7CEx376UQ"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  function sincronizarPrimeraMision() {
+    const iframe = document.getElementById('iframe-primera-mision');
+    const titulo = document.getElementById('titulo-primera-mision');
+    if (!iframe || !titulo) return;
+
+    const esIngles =
+      document.documentElement.classList.contains('lang-en') ||
+      document.body.classList.contains('lang-en') ||
+      window.location.href.includes('lang=en');
+
+    if (esIngles) {
+      if (iframe.src !== iframe.getAttribute('data-en')) {
+        iframe.src = iframe.getAttribute('data-en');
+      }
+      titulo.innerText = titulo.getAttribute('data-en');
+    } else {
+      if (iframe.src !== iframe.getAttribute('data-es')) {
+        iframe.src = iframe.getAttribute('data-es');
+      }
+      titulo.innerText = titulo.getAttribute('data-es');
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', sincronizarPrimeraMision);
+</script>
+      
   <!-- ========================================== -->
   <!-- NIVELES (ARRIBA) -->
   <!-- ========================================== -->
