@@ -278,32 +278,45 @@ footer {background: #111; color: #fff; text-align: center; padding: 15px 0; font
 <!-- 5. MISIONES (DEBAJO DE MUSEO: INGLÉS Y ESPAÑOL) -->
 <!-- ========================================== -->
 <section id="Misiones" style="padding: 60px 20px; background-color: #f9f9f9;">
-  <h2 data-es="Misiones" data-en="Missions">Misiones</h2>
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto 35px auto;">
-    <!-- Video de Misiones en Inglés -->
+    <!-- Botón y video de Inglés -->
     <div class="video-card">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
         <span style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase;">MISIONES</span>
-        <button type="button" data-lang-btn="en" onclick="cambiarVideoTarjeta(this, 'en')" style="padding: 5px 12px; font-size: 0.82rem; font-weight: bold; border-radius: 14px; border: 1px solid #2f3640; background: #2f3640; color: #fff; cursor: pointer;"> Inglés 🇺🇸 </button>
+        <button type="button" onclick="mostrarVideo('misiones-en', 'https://www.youtube-nocookie.com/embed/1Dbxeaacw-A?cc_load_policy=1&hl=en&cc_lang_pref=en')" style="padding: 5px 12px; font-size: 0.82rem; font-weight: bold; border-radius: 14px; border: 1px solid #2f3640; background: #2f3640; color: #fff; cursor: pointer;">
+          Inglés 🇺🇸
+        </button>
       </div>
       <h3 data-es="Misiones (Inglés)" data-en="Missions (English)" style="margin-top: 0;">Missions (English)</h3>
       <div class="video-container">
-        <iframe data-es="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es" data-en="https://www.youtube-nocookie.com/embed/1Dbxeaacw-A?cc_load_policy=1&hl=en&cc_lang_pref=en" src="https://www.youtube-nocookie.com/embed/1Dbxeaacw-A?cc_load_policy=1&hl=en&cc_lang_pref=en" allowfullscreen></iframe>
+        <iframe id="misiones-en" src="https://www.youtube-nocookie.com/embed/1Dbxeaacw-A?cc_load_policy=1&hl=en&cc_lang_pref=en" allowfullscreen></iframe>
       </div>
     </div>
 
-    <!-- Video de Misiones en Español -->
+    <!-- Botón y video de Español -->
     <div class="video-card">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
         <span style="font-size: 0.85rem; font-weight: bold; color: #d4af37; text-transform: uppercase;">MISIONES</span>
-        <button type="button" data-lang-btn="es" onclick="cambiarVideoTarjeta(this, 'es')" style="padding: 5px 12px; font-size: 0.82rem; font-weight: bold; border-radius: 14px; border: 1px solid #d4af37; background: #2f3640; color: #fff; cursor: pointer;"> Español 🇲🇽 </button>
+        <button type="button" onclick="mostrarVideo('misiones-es', 'https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es')" style="padding: 5px 12px; font-size: 0.82rem; font-weight: bold; border-radius: 14px; border: 1px solid #d4af37; background: #2f3640; color: #fff; cursor: pointer;">
+          Español 🇲🇽
+        </button>
       </div>
       <h3 data-es="Misiones (Español)" data-en="Missions (Spanish)" style="margin-top: 0;">Misiones (Español)</h3>
       <div class="video-container">
-        <iframe data-es="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es" data-en="https://www.youtube-nocookie.com/embed/1Dbxeaacw-A?cc_load_policy=1&hl=en&cc_lang_pref=en" src="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es" allowfullscreen></iframe>
+        <iframe id="misiones-es" src="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es" allowfullscreen></iframe>
       </div>
     </div>
   </div>
+
+  <script>
+    function mostrarVideo(idIframe, url) {
+      const frame = document.getElementById(idIframe);
+      if (frame) {
+        frame.src = url;
+      }
+    }
+  </script>h2 data-es="Misiones" data-en="Missions">Misiones</h2>
+  
 
   <!-- ========================================== -->
   <!-- NIVELES (ARRIBA) -->
