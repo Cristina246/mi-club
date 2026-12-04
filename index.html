@@ -791,68 +791,242 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
   </div>
 </section>
 
-<!-- ============ MUSEO DIGITAL ============ -->
-<section class="section" id="museo">
+<!-- ============ MUSEO DIGITAL / GALERÍA ============ -->
+<section class="section section-alt" id="museo">
+  <style>
+    #museo .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    #museo .gallery figure {
+      margin: 0;
+      text-align: center;
+    }
+
+    #museo .gallery .img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #f8f7f4;
+      border: 1px solid rgba(14, 43, 70, 0.14);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    #museo .gallery .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+    #museo .gallery figure:hover .img-wrap img {
+      transform: scale(1.04);
+    }
+
+    #museo .gallery figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+    }
+
+    /* Ventana ampliada al hacer clic en una foto */
+    #museo-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #museo-lightbox.open {
+      display: flex;
+    }
+
+    #museo-lightbox-box {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+      text-align: center;
+      color: #fff;
+    }
+
+    #museo-lightbox-box img {
+      max-width: 100%;
+      max-height: 78vh;
+      background: #f8f7f4;
+      padding: 8px;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    #museo-lightbox-caption {
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    #museo-lightbox-close {
+      position: absolute;
+      top: -36px;
+      right: 0;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+  </style>
+
   <div class="wrap">
-    <div class="sec-head reveal" style="text-align:center">
-      <div>
-        <span class="mini-title" data-es="Colección artesanal" data-en="Handcrafted collection">Colección artesanal</span>
-        <h2 data-es="Museo Digital" data-en="Digital Museum">Museo Digital</h2>
-      </div>
-      <p class="lead" style="margin-left:auto;margin-right:auto" data-es="Recorrido por piezas y relieves prehispánicos modelados artesanalmente." data-en="A journey through handcrafted pre-Hispanic pieces and reliefs.">Recorrido por piezas y relieves prehispánicos modelados artesanalmente.</p>
+    <div class="reveal" style="text-align:center;max-width:760px;margin:0 auto 44px">
+      <span class="mini-title" data-es="Colección" data-en="Collection">Colección</span>
+      <h2 style="margin-top:14px" data-es="Museo Digital" data-en="Digital Museum">Museo Digital</h2>
+      <p style="margin-top:14px" data-es="Recorrido por piezas y relieves pre-hispánicos modelados artesanalmente." data-en="Journey through handcrafted pre-Hispanic pieces and reliefs.">Recorrido por piezas y relieves pre-hispánicos modelados artesanalmente.</p>
     </div>
 
     <div class="gallery reveal">
       <figure>
-        <div class="img-wrap"><img src="carita_sonriente.jpg" alt="Carita Sonriente" loading="lazy" decoding="async"></div>
+        <div class="img-wrap">
+          <img src="carita_sonriente.jpg" alt="Carita Sonriente" loading="lazy">
+        </div>
         <figcaption data-es="Carita Sonriente" data-en="Smiling Face">Carita Sonriente</figcaption>
       </figure>
+
       <figure>
-        <div class="img-wrap"><img src="guardiana_maya.jpg" alt="Guardiana Maya" loading="lazy" decoding="async"></div>
+        <div class="img-wrap">
+          <img src="guardiana_maya.jpg" alt="Guardiana Maya" loading="lazy">
+        </div>
         <figcaption data-es="Guardiana Maya" data-en="Mayan Guardian">Guardiana Maya</figcaption>
       </figure>
+
       <figure>
-        <div class="img-wrap"><img src="museo_calen.jpg" alt="Calendario" loading="lazy" decoding="async"></div>
+        <div class="img-wrap">
+          <img src="museo_calen.jpg" alt="Calendario Maya/Azteca" loading="lazy">
+        </div>
         <figcaption data-es="Calendario" data-en="Calendar">Calendario</figcaption>
       </figure>
+
       <figure>
-        <div class="img-wrap"><img src="mayacarachico.jpg" alt="Relieve Maya" loading="lazy" decoding="async"></div>
+        <div class="img-wrap">
+          <img src="mayacarachico.jpg" alt="Maya Chico" loading="lazy">
+        </div>
         <figcaption data-es="Relieve Maya" data-en="Mayan Relief">Relieve Maya</figcaption>
       </figure>
+
       <figure>
-        <div class="img-wrap"><img src="mediano_rey.jpg" alt="Rey Mediano" loading="lazy" decoding="async"></div>
+        <div class="img-wrap">
+          <img src="mediano_rey.jpg" alt="Rey Mediano" loading="lazy">
+        </div>
         <figcaption data-es="Rey Mediano" data-en="Medium King">Rey Mediano</figcaption>
       </figure>
+
       <figure>
-        <div class="img-wrap"><img src="inflablecatrina.jpg" alt="Catrina Inflable" loading="lazy" decoding="async"></div>
+        <div class="img-wrap">
+          <img src="inflablecatrina.jpg" alt="Catrina Inflable" loading="lazy">
+        </div>
         <figcaption data-es="Catrina Inflable" data-en="Inflatable Catrina">Catrina Inflable</figcaption>
       </figure>
+
       <figure>
-        <div class="img-wrap"><img src="expoc_biblioteca.jpg" alt="Exposición" loading="lazy" decoding="async"></div>
+        <div class="img-wrap">
+          <img src="expoc_biblioteca.jpg" alt="Exposición en Biblioteca" loading="lazy">
+        </div>
         <figcaption data-es="Exposición" data-en="Exhibition">Exposición</figcaption>
       </figure>
+
       <figure>
-        <div class="img-wrap"><img src="kitsbien.jpg" alt="Kits Educativos" loading="lazy" decoding="async"></div>
+        <div class="img-wrap">
+          <img src="kitsbien.jpg" alt="Kits Educativos" loading="lazy">
+        </div>
         <figcaption data-es="Kits Educativos" data-en="Educational Kits">Kits Educativos</figcaption>
       </figure>
+
       <figure>
-        <div class="img-wrap"><img src="mascara_papel.jpg" alt="Máscara de Papel" loading="lazy" decoding="async"></div>
+        <div class="img-wrap">
+          <img src="mascara_papel.jpg" alt="Máscara de Papel" loading="lazy">
+        </div>
         <figcaption data-es="Máscara de Papel" data-en="Paper Mask">Máscara de Papel</figcaption>
       </figure>
+
       <figure>
-        <div class="img-wrap"><img src="mayasentado_chico.jpg" alt="Relieve Maya" loading="lazy" decoding="async"></div>
+        <div class="img-wrap">
+          <img src="mayasentado_chico.jpg" alt="Relieve Maya Sentado" loading="lazy">
+        </div>
         <figcaption data-es="Relieve Maya" data-en="Mayan Relief">Relieve Maya</figcaption>
       </figure>
+
       <figure>
-        <div class="img-wrap"><img src="mayas_chicos.jpg" alt="Relieves Mayas" loading="lazy" decoding="async"></div>
+        <div class="img-wrap">
+          <img src="mayas_chicos.jpg" alt="Relieves Mayas" loading="lazy">
+        </div>
         <figcaption data-es="Relieves Mayas" data-en="Mayan Reliefs">Relieves Mayas</figcaption>
       </figure>
+
       <figure>
-        <div class="img-wrap"><img src="perfilindio_americano.jpg" alt="Indio Americano" loading="lazy" decoding="async"></div>
-        <figcaption data-es="Indio Americano" data-en="Native American">Indio Americano</figcaption>
+        <div class="img-wrap">
+          <img src="perfilindio_americano.jpg" alt="Perfil Indio Americano" loading="lazy">
+        </div>
+        <figcaption data-es="Indio Americano" data-en="American Indian">Indio Americano</figcaption>
       </figure>
     </div>
   </div>
+
+  <div id="museo-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de la pieza">
+    <div id="museo-lightbox-box">
+      <button type="button" id="museo-lightbox-close" aria-label="Cerrar">×</button>
+      <img id="museo-lightbox-img" src="" alt="">
+      <div id="museo-lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const lightbox = document.getElementById('museo-lightbox');
+      const lbImg = document.getElementById('museo-lightbox-img');
+      const lbCaption = document.getElementById('museo-lightbox-caption');
+      const lbClose = document.getElementById('museo-lightbox-close');
+
+      document.querySelectorAll('#museo .gallery figure').forEach((fig) => {
+        fig.addEventListener('click', () => {
+          const img = fig.querySelector('img');
+          const cap = fig.querySelector('figcaption');
+          if (!img) return;
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lbCaption.textContent = cap ? cap.textContent : (img.alt || '');
+          lightbox.classList.add('open');
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lbImg.src = '';
+      }
+
+      lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
 </section>
 
 <!-- ============ MISIONES ============ -->
