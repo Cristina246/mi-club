@@ -14,12 +14,11 @@
       scroll-behavior: smooth;
       display: flex;
     }
-    /* BARRA LATERAL CON LOGO */
-  /* BARRA LATERAL AJUSTADA */
+ /* BARRA LATERAL CON LOGO Y TONO AZUL CLARO */
 .sidebar {
-  width: 230px;
-  background: #111111;
-  color: white;
+  width: 275px;
+  background: linear-gradient(180deg, #d8e6f3 0%, #c4d8ec 100%);
+  color: #102a43;
   position: fixed;
   top: 0;
   left: 0;
@@ -27,51 +26,54 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 15px;
+  padding-top: 18px;
   padding-bottom: 20px;
-  box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+  box-shadow: 2px 0 8px rgba(16, 42, 67, 0.12);
+  border-right: 2px solid #9fbcd9;
   z-index: 1000;
   box-sizing: border-box;
 }
 
-/* LOGO MÁS COMPACTO PARA DAR ESPACIO AL MENÚ */
+/* LOGO MÁS GRANDE */
 .sidebar .logo {
-  width: 100px; /* Reducido de 140px a 100px para ganar espacio vertical */
+  width: 135px;
   height: auto;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   display: block;
 }
 
-/* CONTENEDOR DEL MENÚ CON SCROLL POR SI LA PANTALLA ES MUY PEQUEÑA */
+/* CONTENEDOR DEL MENÚ */
 .nav-links {
   display: flex;
   flex-direction: column;
   width: 100%;
-  overflow-y: auto; /* Si la pantalla es muy bajita, permite deslizar solo los links */
+  overflow-y: auto;
   flex-grow: 1;
 }
 
-/* ENLACES MÁS COMPACTOS */
+/* ENLACES DEL LISTADO */
 .nav-links a {
-  color: #ffffff;
+  color: #102a43;
   text-decoration: none;
-  font-weight: 500;
-  font-size: 0.9rem; /* Reducido ligeramente de 1.05rem a 0.9rem */
-  padding: 8px 18px;  /* Reducido de 15px a 8px para que quepan los 10 enlaces */
+  font-weight: 600;
+  font-size: 0.98rem;
+  padding: 10px 22px;
   text-align: left;
-  border-bottom: 1px solid #222;
-  transition: background 0.3s;
+  border-bottom: 1px solid rgba(16, 42, 67, 0.1);
+  transition: background 0.25s, color 0.25s, padding-left 0.25s;
 }
 
 .nav-links a:hover {
-  background: #333333;
-  color: #d4af37;
-}    }
-    /* CONTENIDO PRINCIPAL A LA DERECHA */
-    .main-content {
-      margin-left: 230px;
-      width: calc(100% - 230px);
-    }
+  background: rgba(255, 255, 255, 0.55);
+  color: #0b3c5d;
+  padding-left: 26px;
+}
+
+/* CONTENIDO PRINCIPAL AJUSTADO AL NUEVO ANCHO DE BARRA */
+.main-content {
+  margin-left: 275px;
+  width: calc(100% - 275px);
+}
     h2 {
       color: #1a1a1a;
       margin-bottom: 20px;
