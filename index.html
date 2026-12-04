@@ -205,32 +205,52 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
   </div>
   <div class="scroll-hint" data-es="Desliza" data-en="Scroll">Desliza</div>
 </section>
+  <!-- ============ QUIÉNES SOMOS ============ -->
+<section class="section" id="quienes-somos">
+  <div class="wrap split">
+    <div class="text reveal">
+      <span class="mini-title" data-es="Nuestra esencia" data-en="Our essence">Nuestra esencia</span>
+      <h2 data-es="¿Quiénes somos?" data-en="About Us" style="margin-top:14px">¿Quiénes somos?</h2>
+      <p data-es="Somos un espacio virtual, interactivo e inclusivo de encuentro. A través del arte y tu inteligencia creativa, la educación y la cultura, impulsamos la integración comunitaria, la convivencia familiar y la reconexión personal con tu inteligencia emocional." data-en="We are a virtual, interactive, and inclusive gathering space. Through art and your creative intelligence, education and culture, we foster community integration, family coexistence, and personal reconnection with your emotional intelligence.">Somos un espacio virtual, interactivo e inclusivo de encuentro. A través del arte y tu inteligencia creativa, la educación y la cultura, impulsamos la integración comunitaria, la convivencia familiar y la reconexión personal con tu inteligencia emocional.</p>
+    </div>
+    <div class="reveal">
+      <div class="video-shell">
+        <iframe
+          data-es="https://www.youtube-nocookie.com/embed/xGvtu9h3cCk?cc_load_policy=1&hl=es&cc_lang_pref=es"
+          data-en="https://www.youtube-nocookie.com/embed/o4QGwcZbG3U?cc_load_policy=1&hl=en&cc_lang_pref=en"
+          src="https://www.youtube-nocookie.com/embed/xGvtu9h3cCk?cc_load_policy=1&hl=es&cc_lang_pref=es"
+          title="¿Quiénes somos?"
+          loading="lazy"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
 
-/* ============ VIDEO ============ */
-.video-shell{
-  position:relative;padding-bottom:56.25%;height:0;overflow:hidden;
-  background:var(--marine-deep);border-radius:2px;
-}
-.video-shell iframe{
-  position:absolute;inset:0;width:100%;height:100%;border:0;
-}
-.video-card{
-  background:#fff;
-  border:1px solid var(--line);
-  padding:20px;
-  display:flex;flex-direction:column;gap:12px;
-}
-.video-card .eyebrow{
-  color:var(--gold-deep);font-size:.72rem;font-weight:600;
-  letter-spacing:.2em;text-transform:uppercase;
-}
-.video-card h4{font-size:1.25rem}
-.video-card .desc{font-size:.95rem;font-style:italic;color:var(--ink);text-align:center}
-.video-grid{display:grid;gap:22px;grid-template-columns:1fr}
-@media(min-width:720px){.video-grid{grid-template-columns:repeat(2,1fr)}}
-.video-grid.wide{grid-template-columns:1fr;max-width:840px;margin:0 auto}
-@media(min-width:900px){.video-grid.wide{grid-template-columns:repeat(2,1fr)}}
-
+  <!-- ============ PRESENTACIÓN ============ -->
+<section class="section section-alt" id="presentacion">
+  <div class="wrap" style="text-align:center">
+    <div class="reveal" style="max-width:760px;margin:0 auto">
+      <span class="mini-title" data-es="El club" data-en="The club">El club</span>
+      <h2 style="margin-top:14px" data-es="Presentación del Club" data-en="Club Presentation">Presentación del Club</h2>
+      <p style="margin-top:18px" data-es="Un espacio dedicado al arte, la historia y la reconexión con nuestras raíces." data-en="A space dedicated to art, history, and reconnection with our roots.">Un espacio dedicado al arte, la historia y la reconexión con nuestras raíces.</p>
+      <p class="quote" style="margin:26px auto 0;text-align:left" data-es="Con los elementos del saber cumplirás tus MISIONES, desbloquearás insignias en cada nivel ¡y descubrirás la fuerza de tu poder interior!" data-en="With the elements of knowledge you will complete your MISSIONS, unlock badges at each level, and discover the strength of your inner power!">Con los elementos del saber cumplirás tus MISIONES, desbloquearás insignias en cada nivel ¡y descubrirás la fuerza de tu poder interior!</p>
+      <svg class="greca" viewBox="0 0 120 12" aria-hidden="true"><rect width="120" height="12" fill="url(#greca)"/></svg>
+    </div>
+    <div class="reveal" style="max-width:800px;margin:40px auto 0">
+      <div class="video-shell">
+        <iframe
+          data-es="https://www.youtube-nocookie.com/embed/-s_Fn664R-s?cc_load_policy=1&hl=es&cc_lang_pref=es"
+          data-en="https://www.youtube-nocookie.com/embed/R3fEQV2NBAk?cc_load_policy=1&hl=en&cc_lang_pref=en"
+          src="https://www.youtube-nocookie.com/embed/-s_Fn664R-s?cc_load_policy=1&hl=es&cc_lang_pref=es"
+          title="Presentación del Club"
+          loading="lazy"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+  
 /* ============ EDITORIAL DOS COLUMNAS ============ */
 .split{display:grid;gap:44px;align-items:center}
 @media(min-width:900px){.split{grid-template-columns:1fr 1fr}}
@@ -243,25 +263,102 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
   padding-left:22px;max-width:60ch;
 }
 
-/* ============ GALERÍA ============ */
-.gallery{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
-@media(min-width:720px){.gallery{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1024px){.gallery{grid-template-columns:repeat(4,1fr)}}
-.gallery figure{
-  margin:0;background:#fff;border:1px solid var(--line);
-  padding:10px;cursor:zoom-in;
-}
-.gallery .img-wrap{overflow:hidden;aspect-ratio:1;background:var(--off)}
-.gallery img{
-  width:100%;height:100%;object-fit:cover;
-  transition:transform .5s ease;
-}
-.gallery figure:hover img{transform:scale(1.07)}
-.gallery figcaption{
-  font-size:.85rem;color:var(--ink);text-align:center;
-  padding:10px 4px 4px;font-weight:400;letter-spacing:.04em;
-}
+<!-- ============ MUSEO DIGITAL / GALERÍA ============ -->
+<section class="section section-alt" id="museo">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;max-width:760px;margin:0 auto 44px">
+      <span class="mini-title" data-es="Colección" data-en="Collection">Colección</span>
+      <h2 style="margin-top:14px" data-es="Museo Digital" data-en="Digital Museum">Museo Digital</h2>
+      <p style="margin-top:14px" data-es="Recorrido por piezas y relieves pre-hispánicos modelados artesanalmente." data-en="Journey through handcrafted pre-Hispanic pieces and reliefs.">Recorrido por piezas y relieves pre-hispánicos modelados artesanalmente.</p>
+    </div>
 
+    <div class="gallery reveal">
+      <figure>
+        <div class="img-wrap">
+          <img src="carita_sonriente.jpg" alt="Carita Sonriente" loading="lazy">
+        </div>
+        <figcaption data-es="Carita Sonriente" data-en="Smiling Face">Carita Sonriente</figcaption>
+      </figure>
+
+      <figure>
+        <div class="img-wrap">
+          <img src="guardiana_maya.jpg" alt="Guardiana Maya" loading="lazy">
+        </div>
+        <figcaption data-es="Guardiana Maya" data-en="Mayan Guardian">Guardiana Maya</figcaption>
+      </figure>
+
+      <figure>
+        <div class="img-wrap">
+          <img src="museo_calen.jpg" alt="Calendario Maya/Azteca" loading="lazy">
+        </div>
+        <figcaption data-es="Calendario" data-en="Calendar">Calendario</figcaption>
+      </figure>
+
+      <figure>
+        <div class="img-wrap">
+          <img src="mayacarachico.jpg" alt="Maya Chico" loading="lazy">
+        </div>
+        <figcaption data-es="Relieve Maya" data-en="Mayan Relief">Relieve Maya</figcaption>
+      </figure>
+
+      <figure>
+        <div class="img-wrap">
+          <img src="mediano_rey.jpg" alt="Rey Mediano" loading="lazy">
+        </div>
+        <figcaption data-es="Rey Mediano" data-en="Medium King">Rey Mediano</figcaption>
+      </figure>
+
+      <figure>
+        <div class="img-wrap">
+          <img src="inflablecatrina.jpg" alt="Catrina Inflable" loading="lazy">
+        </div>
+        <figcaption data-es="Catrina Inflable" data-en="Inflatable Catrina">Catrina Inflable</figcaption>
+      </figure>
+
+      <figure>
+        <div class="img-wrap">
+          <img src="expoc_biblioteca.jpg" alt="Exposición en Biblioteca" loading="lazy">
+        </div>
+        <figcaption data-es="Exposición" data-en="Exhibition">Exposición</figcaption>
+      </figure>
+
+      <figure>
+        <div class="img-wrap">
+          <img src="kitsbien.jpg" alt="Kits Educativos" loading="lazy">
+        </div>
+        <figcaption data-es="Kits Educativos" data-en="Educational Kits">Kits Educativos</figcaption>
+      </figure>
+
+      <figure>
+        <div class="img-wrap">
+          <img src="mascara_papel.jpg" alt="Máscara de Papel" loading="lazy">
+        </div>
+        <figcaption data-es="Máscara de Papel" data-en="Paper Mask">Máscara de Papel</figcaption>
+      </figure>
+
+      <figure>
+        <div class="img-wrap">
+          <img src="mayasentado_chico.jpg" alt="Relieve Maya Sentado" loading="lazy">
+        </div>
+        <figcaption data-es="Relieve Maya" data-en="Mayan Relief">Relieve Maya</figcaption>
+      </figure>
+
+      <figure>
+        <div class="img-wrap">
+          <img src="mayas_chicos.jpg" alt="Relieves Mayas" loading="lazy">
+        </div>
+        <figcaption data-es="Relieves Mayas" data-en="Mayan Reliefs">Relieves Mayas</figcaption>
+      </figure>
+
+      <figure>
+        <div class="img-wrap">
+          <img src="perfilindio_americano.jpg" alt="Perfil Indio Americano" loading="lazy">
+        </div>
+        <figcaption data-es="Indio Americano" data-en="American Indian">Indio Americano</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 /* ============ MISIONES / ACORDEÓN ============ */
 .mission{border-top:1px solid var(--line)}
 .mission:last-of-type{border-bottom:1px solid var(--line)}
