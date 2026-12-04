@@ -180,54 +180,31 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
 }
 .mobile-menu a:hover{color:var(--gold)}
 
-/* ============ HERO ============ */
-.hero{
-  min-height:100dvh;
-  background:
-    radial-gradient(900px 500px at 80% -10%, rgba(206,168,78,.16), transparent 60%),
-    radial-gradient(700px 500px at 10% 110%, rgba(206,168,78,.10), transparent 60%),
-    var(--marine);
-  color:#e8e2d5;
-  display:flex;align-items:center;
-  padding:calc(var(--nav-h) + 48px) 24px 72px;
-}
-.hero-inner{max-width:1120px;margin:0 auto;width:100%;display:grid;gap:44px;align-items:center}
-.hero h1{
-  color:var(--cream);
-  font-size:clamp(2.6rem,6vw,4.6rem);
-  font-weight:500;
-  margin:16px 0 10px;
-}
-.hero .club-name{
-  display:block;
-  color:var(--cream);
-  font-size:clamp(1.1rem,2vw,1.5rem);
-  letter-spacing:.28em;text-transform:uppercase;
-  font-family:var(--sans);font-weight:600;
-  margin-bottom:18px;
-}
-.hero p.tagline{font-size:1.15rem;max-width:46ch;color:var(--cream)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px;align-items:center}
-.hero-media{position:relative}
-.hero-media .frame{
-  border:1px solid rgba(206,168,78,.45);
-  padding:10px;border-radius:2px;
-  background:rgba(10,31,51,.5);
-}
-@media(min-width:1024px){
-  .hero-inner{grid-template-columns:1.05fr .95fr}
-}
-.scroll-hint{
-  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
-  color:rgba(232,226,213,.6);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
-  display:flex;flex-direction:column;align-items:center;gap:8px;
-}
-.scroll-hint::after{
-  content:"";width:1.5px;height:38px;
-  background:linear-gradient(var(--gold),transparent);
-  animation:hint 2.2s ease-in-out infinite;
-}
-@keyframes hint{0%,100%{opacity:.3}50%{opacity:1}}
+<!-- ============ HERO / INICIO ============ -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="mini-title" data-es="Arte · Cultura · Emociones" data-en="Art · Culture · Emotions">Arte · Cultura · Emociones</span>
+      <h1>
+        <span data-es="Bienvenidos a " data-en="Welcome to ">Bienvenidos a </span>
+        <span class="club-name" data-es="Club Colibrí Arts LLC" data-en="Club Colibrí Arts LLC">Club Colibrí Arts LLC</span>
+      </h1>
+      <p class="tagline" data-es="Únete a la magia que despierta tus sentidos" data-en="Join the magic that awakens your senses">Únete a la magia que despierta tus sentidos</p>
+      <div class="hero-cta">
+        <a href="#misiones" class="btn-gold" data-es="Explorar las misiones" data-en="Explore the missions">Explorar las misiones</a>
+        <a href="#museo" class="link-more" data-es="Visitar el museo" data-en="Visit the museum">Visitar el museo</a>
+      </div>
+    </div>
+    <div class="hero-media reveal">
+      <div class="frame">
+        <div class="video-shell">
+          <iframe src="https://www.youtube-nocookie.com/embed/xGvtu9h3cCk?cc_load_policy=1&hl=es&cc_lang_pref=es" title="Video de bienvenida — Club Colibrí" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" data-es="Desliza" data-en="Scroll">Desliza</div>
+</section>
 
 /* ============ VIDEO ============ */
 .video-shell{
