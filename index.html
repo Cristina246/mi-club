@@ -180,109 +180,80 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
 }
 .mobile-menu a:hover{color:var(--gold)}
 
-/* ============ HERO / INICIO ============ */
-.hero {
-  min-height: 85vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: calc(var(--nav-h) + 32px) 24px 48px;
+/* ============ HERO ============ */
+.hero{
+  min-height:100dvh;
+  background:
+    radial-gradient(900px 500px at 80% -10%, rgba(206,168,78,.16), transparent 60%),
+    radial-gradient(700px 500px at 10% 110%, rgba(206,168,78,.10), transparent 60%),
+    var(--marine);
+  color:#e8e2d5;
+  display:flex;align-items:center;
+  padding:calc(var(--nav-h) + 48px) 24px 72px;
 }
-
-.hero-inner {
-  max-width: 1120px;
-  width: 100%;
-  margin: 0 auto;
-  display: grid;
-  gap: 36px;
-  align-items: center;
+.hero-inner{max-width:1120px;margin:0 auto;width:100%;display:grid;gap:44px;align-items:center}
+.hero h1{
+  color:var(--cream);
+  font-size:clamp(2.6rem,6vw,4.6rem);
+  font-weight:500;
+  margin:16px 0 10px;
 }
-
-@media (min-width: 900px) {
-  .hero-inner {
-    grid-template-columns: 1.05fr 0.95fr;
-  }
+.hero .club-name{
+  display:block;
+  color:var(--gold);
+  font-size:clamp(1.1rem,2vw,1.5rem);
+  letter-spacing:.28em;text-transform:uppercase;
+  font-family:var(--sans);font-weight:600;
+  margin-bottom:18px;
 }
-
-.hero-text h1 {
-  margin-top: 14px;
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
+.hero p.tagline{font-size:1.15rem;max-width:46ch;color:#cfd6dc}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px;align-items:center}
+.hero-media{position:relative}
+.hero-media .frame{
+  border:1px solid rgba(206,168,78,.45);
+  padding:10px;border-radius:2px;
+  background:rgba(10,31,51,.5);
 }
-
-.hero-text .tagline {
-  margin-top: 14px;
-  max-width: 48ch;
+@media(min-width:1024px){
+  .hero-inner{grid-template-columns:1.05fr .95fr}
 }
-
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  align-items: center;
-  margin-top: 24px;
+.scroll-hint{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  color:rgba(232,226,213,.6);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
 }
-
-.video-shell {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: 6px;
+.scroll-hint::after{
+  content:"";width:1.5px;height:38px;
+  background:linear-gradient(var(--gold),transparent);
+  animation:hint 2.2s ease-in-out infinite;
 }
+@keyframes hint{0%,100%{opacity:.3}50%{opacity:1}}
 
-.video-shell iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}  
-  <!-- ============ QUIÉNES SOMOS ============ -->
-<section class="section" id="quienes-somos">
-  <div class="wrap split">
-    <div class="text reveal">
-      <span class="mini-title" data-es="Nuestra esencia" data-en="Our essence">Nuestra esencia</span>
-      <h2 data-es="¿Quiénes somos?" data-en="About Us" style="margin-top:14px">¿Quiénes somos?</h2>
-      <p data-es="Somos un espacio virtual, interactivo e inclusivo de encuentro. A través del arte y tu inteligencia creativa, la educación y la cultura, impulsamos la integración comunitaria, la convivencia familiar y la reconexión personal con tu inteligencia emocional." data-en="We are a virtual, interactive, and inclusive gathering space. Through art and your creative intelligence, education and culture, we foster community integration, family coexistence, and personal reconnection with your emotional intelligence.">Somos un espacio virtual, interactivo e inclusivo de encuentro. A través del arte y tu inteligencia creativa, la educación y la cultura, impulsamos la integración comunitaria, la convivencia familiar y la reconexión personal con tu inteligencia emocional.</p>
-    </div>
-    <div class="reveal">
-      <div class="video-shell">
-        <iframe
-          data-es="https://www.youtube-nocookie.com/embed/xGvtu9h3cCk?cc_load_policy=1&hl=es&cc_lang_pref=es"
-          data-en="https://www.youtube-nocookie.com/embed/o4QGwcZbG3U?cc_load_policy=1&hl=en&cc_lang_pref=en"
-          src="https://www.youtube-nocookie.com/embed/xGvtu9h3cCk?cc_load_policy=1&hl=es&cc_lang_pref=es"
-          title="¿Quiénes somos?"
-          loading="lazy"
-          allowfullscreen></iframe>
-      </div>
-    </div>
-  </div>
-</section>
+/* ============ VIDEO ============ */
+.video-shell{
+  position:relative;padding-bottom:56.25%;height:0;overflow:hidden;
+  background:var(--marine-deep);border-radius:2px;
+}
+.video-shell iframe{
+  position:absolute;inset:0;width:100%;height:100%;border:0;
+}
+.video-card{
+  background:#fff;
+  border:1px solid var(--line);
+  padding:20px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.video-card .eyebrow{
+  color:var(--gold-deep);font-size:.72rem;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;
+}
+.video-card h4{font-size:1.25rem}
+.video-card .desc{font-size:.95rem;font-style:italic;color:var(--ink);text-align:center}
+.video-grid{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:720px){.video-grid{grid-template-columns:repeat(2,1fr)}}
+.video-grid.wide{grid-template-columns:1fr;max-width:840px;margin:0 auto}
+@media(min-width:900px){.video-grid.wide{grid-template-columns:repeat(2,1fr)}}
 
-  <!-- ============ PRESENTACIÓN ============ -->
-<section class="section section-alt" id="presentacion">
-  <div class="wrap" style="text-align:center">
-    <div class="reveal" style="max-width:760px;margin:0 auto">
-      <span class="mini-title" data-es="El club" data-en="The club">El club</span>
-      <h2 style="margin-top:14px" data-es="Presentación del Club" data-en="Club Presentation">Presentación del Club</h2>
-      <p style="margin-top:18px" data-es="Un espacio dedicado al arte, la historia y la reconexión con nuestras raíces." data-en="A space dedicated to art, history, and reconnection with our roots.">Un espacio dedicado al arte, la historia y la reconexión con nuestras raíces.</p>
-      <p class="quote" style="margin:26px auto 0;text-align:left" data-es="Con los elementos del saber cumplirás tus MISIONES, desbloquearás insignias en cada nivel ¡y descubrirás la fuerza de tu poder interior!" data-en="With the elements of knowledge you will complete your MISSIONS, unlock badges at each level, and discover the strength of your inner power!">Con los elementos del saber cumplirás tus MISIONES, desbloquearás insignias en cada nivel ¡y descubrirás la fuerza de tu poder interior!</p>
-      <svg class="greca" viewBox="0 0 120 12" aria-hidden="true"><rect width="120" height="12" fill="url(#greca)"/></svg>
-    </div>
-    <div class="reveal" style="max-width:800px;margin:40px auto 0">
-      <div class="video-shell">
-        <iframe
-          data-es="https://www.youtube-nocookie.com/embed/-s_Fn664R-s?cc_load_policy=1&hl=es&cc_lang_pref=es"
-          data-en="https://www.youtube-nocookie.com/embed/R3fEQV2NBAk?cc_load_policy=1&hl=en&cc_lang_pref=en"
-          src="https://www.youtube-nocookie.com/embed/-s_Fn664R-s?cc_load_policy=1&hl=es&cc_lang_pref=es"
-          title="Presentación del Club"
-          loading="lazy"
-          allowfullscreen></iframe>
-      </div>
-    </div>
-  </div>
-</section>
-  
 /* ============ EDITORIAL DOS COLUMNAS ============ */
 .split{display:grid;gap:44px;align-items:center}
 @media(min-width:900px){.split{grid-template-columns:1fr 1fr}}
@@ -295,103 +266,26 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
   padding-left:22px;max-width:60ch;
 }
 
-<!-- ============ MUSEO DIGITAL / GALERÍA ============ -->
-<section class="section section-alt" id="museo">
-  <div class="wrap">
-    <div class="reveal" style="text-align:center;max-width:760px;margin:0 auto 44px">
-      <span class="mini-title" data-es="Colección" data-en="Collection">Colección</span>
-      <h2 style="margin-top:14px" data-es="Museo Digital" data-en="Digital Museum">Museo Digital</h2>
-      <p style="margin-top:14px" data-es="Recorrido por piezas y relieves pre-hispánicos modelados artesanalmente." data-en="Journey through handcrafted pre-Hispanic pieces and reliefs.">Recorrido por piezas y relieves pre-hispánicos modelados artesanalmente.</p>
-    </div>
+/* ============ GALERÍA ============ */
+.gallery{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.gallery{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.gallery{grid-template-columns:repeat(4,1fr)}}
+.gallery figure{
+  margin:0;background:#fff;border:1px solid var(--line);
+  padding:10px;cursor:zoom-in;
+}
+.gallery .img-wrap{overflow:hidden;aspect-ratio:1;background:var(--off)}
+.gallery img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .5s ease;
+}
+.gallery figure:hover img{transform:scale(1.07)}
+.gallery figcaption{
+  font-size:.85rem;color:var(--ink);text-align:center;
+  padding:10px 4px 4px;font-weight:400;letter-spacing:.04em;
+}
 
-    <div class="gallery reveal" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px;align-items:start">
-      <figure style="margin:0;text-align:center">
-        <div class="img-wrap" style="aspect-ratio:1/1;background:#f8f7f4;border:1px solid rgba(14,43,70,.16);border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <img src="carita_sonriente.jpg" alt="Carita Sonriente" loading="lazy" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        <figcaption style="margin-top:6px;font-size:.85rem" data-es="Carita Sonriente" data-en="Smiling Face">Carita Sonriente</figcaption>
-      </figure>
-
-      <figure style="margin:0;text-align:center">
-        <div class="img-wrap" style="aspect-ratio:1/1;background:#f8f7f4;border:1px solid rgba(14,43,70,.16);border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <img src="guardiana_maya.jpg" alt="Guardiana Maya" loading="lazy" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        <figcaption style="margin-top:6px;font-size:.85rem" data-es="Guardiana Maya" data-en="Mayan Guardian">Guardiana Maya</figcaption>
-      </figure>
-
-      <figure style="margin:0;text-align:center">
-        <div class="img-wrap" style="aspect-ratio:1/1;background:#f8f7f4;border:1px solid rgba(14,43,70,.16);border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <img src="museo_calen.jpg" alt="Calendario Maya/Azteca" loading="lazy" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        <figcaption style="margin-top:6px;font-size:.85rem" data-es="Calendario" data-en="Calendar">Calendario</figcaption>
-      </figure>
-
-      <figure style="margin:0;text-align:center">
-        <div class="img-wrap" style="aspect-ratio:1/1;background:#f8f7f4;border:1px solid rgba(14,43,70,.16);border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <img src="mayacarachico.jpg" alt="Maya Chico" loading="lazy" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        <figcaption style="margin-top:6px;font-size:.85rem" data-es="Relieve Maya" data-en="Mayan Relief">Relieve Maya</figcaption>
-      </figure>
-
-      <figure style="margin:0;text-align:center">
-        <div class="img-wrap" style="aspect-ratio:1/1;background:#f8f7f4;border:1px solid rgba(14,43,70,.16);border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <img src="mediano_rey.jpg" alt="Rey Mediano" loading="lazy" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        <figcaption style="margin-top:6px;font-size:.85rem" data-es="Rey Mediano" data-en="Medium King">Rey Mediano</figcaption>
-      </figure>
-
-      <figure style="margin:0;text-align:center">
-        <div class="img-wrap" style="aspect-ratio:1/1;background:#f8f7f4;border:1px solid rgba(14,43,70,.16);border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <img src="inflablecatrina.jpg" alt="Catrina Inflable" loading="lazy" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        <figcaption style="margin-top:6px;font-size:.85rem" data-es="Catrina Inflable" data-en="Inflatable Catrina">Catrina Inflable</figcaption>
-      </figure>
-
-      <figure style="margin:0;text-align:center">
-        <div class="img-wrap" style="aspect-ratio:1/1;background:#f8f7f4;border:1px solid rgba(14,43,70,.16);border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <img src="expoc_biblioteca.jpg" alt="Exposición en Biblioteca" loading="lazy" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        <figcaption style="margin-top:6px;font-size:.85rem" data-es="Exposición" data-en="Exhibition">Exposición</figcaption>
-      </figure>
-
-      <figure style="margin:0;text-align:center">
-        <div class="img-wrap" style="aspect-ratio:1/1;background:#f8f7f4;border:1px solid rgba(14,43,70,.16);border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <img src="kitsbien.jpg" alt="Kits Educativos" loading="lazy" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        <figcaption style="margin-top:6px;font-size:.85rem" data-es="Kits Educativos" data-en="Educational Kits">Kits Educativos</figcaption>
-      </figure>
-
-      <figure style="margin:0;text-align:center">
-        <div class="img-wrap" style="aspect-ratio:1/1;background:#f8f7f4;border:1px solid rgba(14,43,70,.16);border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <img src="mascara_papel.jpg" alt="Máscara de Papel" loading="lazy" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        <figcaption style="margin-top:6px;font-size:.85rem" data-es="Máscara de Papel" data-en="Paper Mask">Máscara de Papel</figcaption>
-      </figure>
-
-      <figure style="margin:0;text-align:center">
-        <div class="img-wrap" style="aspect-ratio:1/1;background:#f8f7f4;border:1px solid rgba(14,43,70,.16);border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <img src="mayasentado_chico.jpg" alt="Relieve Maya Sentado" loading="lazy" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        <figcaption style="margin-top:6px;font-size:.85rem" data-es="Relieve Maya" data-en="Mayan Relief">Relieve Maya</figcaption>
-      </figure>
-
-      <figure style="margin:0;text-align:center">
-        <div class="img-wrap" style="aspect-ratio:1/1;background:#f8f7f4;border:1px solid rgba(14,43,70,.16);border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <img src="mayas_chicos.jpg" alt="Relieves Mayas" loading="lazy" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        <figcaption style="margin-top:6px;font-size:.85rem" data-es="Relieves Mayas" data-en="Mayan Reliefs">Relieves Mayas</figcaption>
-      </figure>
-
-      <figure style="margin:0;text-align:center">
-        <div class="img-wrap" style="aspect-ratio:1/1;background:#f8f7f4;border:1px solid rgba(14,43,70,.16);border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <img src="perfilindio_americano.jpg" alt="Perfil Indio Americano" loading="lazy" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        <figcaption style="margin-top:6px;font-size:.85rem" data-es="Indio Americano" data-en="American Indian">Indio Americano</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>  
-  /* ============ MISIONES / ACORDEÓN ============ */
+/* ============ MISIONES / ACORDEÓN ============ */
 .mission{border-top:1px solid var(--line)}
 .mission:last-of-type{border-bottom:1px solid var(--line)}
 .mission-head{
@@ -689,242 +583,31 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
   </div>
 </section>
 
-<!-- ============ MUSEO DIGITAL / GALERÍA ============ -->
-<section class="section section-alt" id="museo">
-  <style>
-    #museo .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 14px;
-      align-items: start;
-    }
-
-    #museo .gallery figure {
-      margin: 0;
-      text-align: center;
-    }
-
-    #museo .gallery .img-wrap {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      border-radius: 8px;
-      background: #f8f7f4;
-      border: 1px solid rgba(14, 43, 70, 0.14);
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    #museo .gallery .img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      transition: transform 0.2s ease;
-    }
-
-    #museo .gallery figure:hover .img-wrap img {
-      transform: scale(1.04);
-    }
-
-    #museo .gallery figcaption {
-      margin-top: 6px;
-      font-size: 0.85rem;
-    }
-
-    /* Ventana ampliada al hacer clic en una foto */
-    #museo-lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      z-index: 9999;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    #museo-lightbox.open {
-      display: flex;
-    }
-
-    #museo-lightbox-box {
-      position: relative;
-      max-width: 90vw;
-      max-height: 90vh;
-      text-align: center;
-      color: #fff;
-    }
-
-    #museo-lightbox-box img {
-      max-width: 100%;
-      max-height: 78vh;
-      background: #f8f7f4;
-      padding: 8px;
-      border-radius: 10px;
-      display: block;
-      margin: 0 auto;
-    }
-
-    #museo-lightbox-caption {
-      margin-top: 10px;
-      font-size: 1rem;
-    }
-
-    #museo-lightbox-close {
-      position: absolute;
-      top: -36px;
-      right: 0;
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-size: 28px;
-      line-height: 1;
-      cursor: pointer;
-      padding: 4px 8px;
-    }
-  </style>
-
+<!-- ============ MUSEO DIGITAL ============ -->
+<section class="section" id="museo">
   <div class="wrap">
-    <div class="reveal" style="text-align:center;max-width:760px;margin:0 auto 44px">
-      <span class="mini-title" data-es="Colección" data-en="Collection">Colección</span>
-      <h2 style="margin-top:14px" data-es="Museo Digital" data-en="Digital Museum">Museo Digital</h2>
-      <p style="margin-top:14px" data-es="Recorrido por piezas y relieves pre-hispánicos modelados artesanalmente." data-en="Journey through handcrafted pre-Hispanic pieces and reliefs.">Recorrido por piezas y relieves pre-hispánicos modelados artesanalmente.</p>
+    <div class="sec-head reveal" style="text-align:center">
+      <div>
+        <span class="mini-title" data-es="Colección artesanal" data-en="Handcrafted collection">Colección artesanal</span>
+        <h2 data-es="Museo Digital" data-en="Digital Museum">Museo Digital</h2>
+      </div>
+      <p class="lead" style="margin-left:auto;margin-right:auto" data-es="Recorrido por piezas y relieves prehispánicos modelados artesanalmente." data-en="A journey through handcrafted pre-Hispanic pieces and reliefs.">Recorrido por piezas y relieves prehispánicos modelados artesanalmente.</p>
     </div>
-
     <div class="gallery reveal">
-      <figure>
-        <div class="img-wrap">
-          <img src="carita_sonriente.jpg" alt="Carita Sonriente" loading="lazy">
-        </div>
-        <figcaption data-es="Carita Sonriente" data-en="Smiling Face">Carita Sonriente</figcaption>
-      </figure>
-
-      <figure>
-        <div class="img-wrap">
-          <img src="guardiana_maya.jpg" alt="Guardiana Maya" loading="lazy">
-        </div>
-        <figcaption data-es="Guardiana Maya" data-en="Mayan Guardian">Guardiana Maya</figcaption>
-      </figure>
-
-      <figure>
-        <div class="img-wrap">
-          <img src="museo_calen.jpg" alt="Calendario Maya/Azteca" loading="lazy">
-        </div>
-        <figcaption data-es="Calendario" data-en="Calendar">Calendario</figcaption>
-      </figure>
-
-      <figure>
-        <div class="img-wrap">
-          <img src="mayacarachico.jpg" alt="Maya Chico" loading="lazy">
-        </div>
-        <figcaption data-es="Relieve Maya" data-en="Mayan Relief">Relieve Maya</figcaption>
-      </figure>
-
-      <figure>
-        <div class="img-wrap">
-          <img src="mediano_rey.jpg" alt="Rey Mediano" loading="lazy">
-        </div>
-        <figcaption data-es="Rey Mediano" data-en="Medium King">Rey Mediano</figcaption>
-      </figure>
-
-      <figure>
-        <div class="img-wrap">
-          <img src="inflablecatrina.jpg" alt="Catrina Inflable" loading="lazy">
-        </div>
-        <figcaption data-es="Catrina Inflable" data-en="Inflatable Catrina">Catrina Inflable</figcaption>
-      </figure>
-
-      <figure>
-        <div class="img-wrap">
-          <img src="expoc_biblioteca.jpg" alt="Exposición en Biblioteca" loading="lazy">
-        </div>
-        <figcaption data-es="Exposición" data-en="Exhibition">Exposición</figcaption>
-      </figure>
-
-      <figure>
-        <div class="img-wrap">
-          <img src="kitsbien.jpg" alt="Kits Educativos" loading="lazy">
-        </div>
-        <figcaption data-es="Kits Educativos" data-en="Educational Kits">Kits Educativos</figcaption>
-      </figure>
-
-      <figure>
-        <div class="img-wrap">
-          <img src="mascara_papel.jpg" alt="Máscara de Papel" loading="lazy">
-        </div>
-        <figcaption data-es="Máscara de Papel" data-en="Paper Mask">Máscara de Papel</figcaption>
-      </figure>
-
-      <figure>
-        <div class="img-wrap">
-          <img src="mayasentado_chico.jpg" alt="Relieve Maya Sentado" loading="lazy">
-        </div>
-        <figcaption data-es="Relieve Maya" data-en="Mayan Relief">Relieve Maya</figcaption>
-      </figure>
-
-      <figure>
-        <div class="img-wrap">
-          <img src="mayas_chicos.jpg" alt="Relieves Mayas" loading="lazy">
-        </div>
-        <figcaption data-es="Relieves Mayas" data-en="Mayan Reliefs">Relieves Mayas</figcaption>
-      </figure>
-
-      <figure>
-        <div class="img-wrap">
-          <img src="perfilindio_americano.jpg" alt="Perfil Indio Americano" loading="lazy">
-        </div>
-        <figcaption data-es="Indio Americano" data-en="American Indian">Indio Americano</figcaption>
-      </figure>
+      <figure><div class="img-wrap"><img src="img/carita_sonriente.jpg" alt="Carita Sonriente" loading="lazy" decoding="async"></div><figcaption data-es="Carita Sonriente" data-en="Smiling Face">Carita Sonriente</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/guardiana_maya.jpg" alt="Guardiana Maya" loading="lazy" decoding="async"></div><figcaption data-es="Guardiana Maya" data-en="Mayan Guardian">Guardiana Maya</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/museo_calen.jpg" alt="Calendario" loading="lazy" decoding="async"></div><figcaption data-es="Calendario" data-en="Calendar">Calendario</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/mayacarachico.jpg" alt="Relieve Maya" loading="lazy" decoding="async"></div><figcaption data-es="Relieve Maya" data-en="Mayan Relief">Relieve Maya</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/mediano_rey.jpg" alt="Rey Mediano" loading="lazy" decoding="async"></div><figcaption data-es="Rey Mediano" data-en="Medium King">Rey Mediano</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/inflablecatrina.jpg" alt="Catrina Inflable" loading="lazy" decoding="async"></div><figcaption data-es="Catrina Inflable" data-en="Inflatable Catrina">Catrina Inflable</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/expoc_biblioteca.jpg" alt="Exposición" loading="lazy" decoding="async"></div><figcaption data-es="Exposición" data-en="Exhibition">Exposición</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/kitsbien.jpg" alt="Kits Educativos" loading="lazy" decoding="async"></div><figcaption data-es="Kits Educativos" data-en="Educational Kits">Kits Educativos</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/mascara_papel.jpg" alt="Máscara de Papel" loading="lazy" decoding="async"></div><figcaption data-es="Máscara de Papel" data-en="Paper Mask">Máscara de Papel</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/mayasentado_chico.jpg" alt="Relieve Maya" loading="lazy" decoding="async"></div><figcaption data-es="Relieve Maya" data-en="Mayan Relief">Relieve Maya</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/mayas_chicos.jpg" alt="Relieves Mayas" loading="lazy" decoding="async"></div><figcaption data-es="Relieves Mayas" data-en="Mayan Reliefs">Relieves Mayas</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/perfilindio_americano.jpg" alt="Indio Americano" loading="lazy" decoding="async"></div><figcaption data-es="Indio Americano" data-en="Native American">Indio Americano</figcaption></figure>
     </div>
   </div>
-
-  <div id="museo-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de la pieza">
-    <div id="museo-lightbox-box">
-      <button type="button" id="museo-lightbox-close" aria-label="Cerrar">×</button>
-      <img id="museo-lightbox-img" src="" alt="">
-      <div id="museo-lightbox-caption"></div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const lightbox = document.getElementById('museo-lightbox');
-      const lbImg = document.getElementById('museo-lightbox-img');
-      const lbCaption = document.getElementById('museo-lightbox-caption');
-      const lbClose = document.getElementById('museo-lightbox-close');
-
-      document.querySelectorAll('#museo .gallery figure').forEach((fig) => {
-        fig.addEventListener('click', () => {
-          const img = fig.querySelector('img');
-          const cap = fig.querySelector('figcaption');
-          if (!img) return;
-          lbImg.src = img.src;
-          lbImg.alt = img.alt || '';
-          lbCaption.textContent = cap ? cap.textContent : (img.alt || '');
-          lightbox.classList.add('open');
-        });
-      });
-
-      function closeLightbox() {
-        lightbox.classList.remove('open');
-        lbImg.src = '';
-      }
-
-      lbClose.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
-          closeLightbox();
-        }
-      });
-    })();
-  </script>
 </section>
 
 <!-- ============ MISIONES ============ -->
@@ -982,7 +665,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
     <div class="video-grid wide reveal" id="vivencia-videos"></div>
     <div class="cta-panel reveal">
       <svg class="greca" viewBox="0 0 120 12" aria-hidden="true" style="margin:0"><rect width="120" height="12" fill="url(#greca)"/></svg>
-      <h3 data-es="Experiencia Sensorial y Reflexiva" data-en="Sensory & Reflective Experience">Experiencia Sensorial y Reflexiva</h3>
+      <h3 data-es="Experiencia Sensorial y Reflexiva" data-en="Sensory &amp; Reflective Experience">Experiencia Sensorial y Reflexiva</h3>
       <p data-es="Sumérgete en la narrativa, la música precolonial y el modelado en arcilla viva para un aprendizaje integral." data-en="Immerse yourself in storytelling, pre-Columbian music, and live clay modeling for comprehensive learning.">Sumérgete en la narrativa, la música precolonial y el modelado en arcilla viva para un aprendizaje integral.</p>
       <a href="#contacto" class="btn-gold" data-es="Participar en una Vivencia" data-en="Join an Experience">Participar en una Vivencia</a>
     </div>
@@ -1001,7 +684,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
     </div>
     <div class="gallery reveal">
       <figure><div class="img-wrap"><img src="img/kits1.jpg" alt="Kit Educativo" loading="lazy" decoding="async"></div><figcaption data-es="Kit Educativo" data-en="Educational Kit">Kit Educativo</figcaption></figure>
-      <figure><div class="img-wrap"><img src="img/cera_Ameriind.jpg" alt="Molde Indio Americano" loading="lazy" decoding="async"></div><figcaption data-es="Molde Indio Americano" data-en="Native American Mold">Molde Indio Americano</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/cera_Ameriind.jpg" alt="Molde Indio Americano" loading="lazy" decoding="async"></div><figcaption data-es="Molde Indio Amer." data-en="Native Amer. Mold">Molde Indio Amer.</figcaption></figure>
       <figure><div class="img-wrap"><img src="img/cera_Arb.jpg" alt="Relieve Árbol" loading="lazy" decoding="async"></div><figcaption data-es="Relieve Árbol" data-en="Tree Relief">Relieve Árbol</figcaption></figure>
       <figure><div class="img-wrap"><img src="img/cera_azte.jpg" alt="Relieve Azteca" loading="lazy" decoding="async"></div><figcaption data-es="Relieve Azteca" data-en="Aztec Relief">Relieve Azteca</figcaption></figure>
       <figure><div class="img-wrap"><img src="img/cera_calLuna.jpg" alt="Calendario Luna" loading="lazy" decoding="async"></div><figcaption data-es="Calendario Luna" data-en="Moon Calendar">Calendario Luna</figcaption></figure>
@@ -1030,7 +713,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
     <div class="reveal">
       <button class="btn-gold" id="btn-abrir-formulario" type="button" data-es="Enviar correo" data-en="Send email">Enviar correo</button>
       <div class="copy-line">
-        <span><strong data-es="Correo directo:" data-en="Direct email:">Correo directo:</strong> <code>clubcolibri.2018@gmail.com</code></span>
+        <span><strong data-es="Correo directo:" data-en="Direct email:">Correo directo:</strong> <code>clucolibri.2018@gmail.com</code></span>
         <button class="btn-small" id="btn-copiar-correo" type="button" data-es="Copiar correo" data-en="Copy email">Copiar correo</button>
       </div>
       <div class="form-panel" id="form-panel">
@@ -1049,7 +732,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
           </div>
           <div class="form-actions">
             <button class="btn-cancel" type="button" id="btn-cerrar-formulario" data-es="Cancelar" data-en="Cancel">Cancelar</button>
-            <button class="btn-gold" type="submit" data-es="Abrir correo y enviar" data-en="Open mail & send">Abrir correo y enviar</button>
+            <button class="btn-gold" type="submit" data-es="Abrir correo y enviar" data-en="Open mail &amp; send">Abrir correo y enviar</button>
           </div>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
@@ -1065,7 +748,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
       <span class="mini-title" data-es="Alianzas" data-en="Alliances">Alianzas</span>
       <h2 style="margin-top:14px" data-es="Gremios Aliados" data-en="Allied Guilds">Gremios Aliados</h2>
     </div>
-    <p class="guild-quote reveal" data-es=""Grandes historias requieren grandes alianzas. El Club Colibrí une raíces, identidades y el respeto por las tierras que hoy habitamos. Agradecemos a las escuelas, centros comunitarios y organizaciones que patrocinan y abren sus puertas para que niños y familias reconozcan su poder ancestral y honren su entorno."" data-en=""Great stories require great alliances. Club Colibrí connects roots, identities, and respect for the lands we inhabit today. We thank the schools, community centers, and organizations that sponsor and open their doors so children and families can recognize their ancestral power and honor their environment."">"Grandes historias requieren grandes alianzas. El Club Colibrí une raíces, identidades y el respeto por las tierras que hoy habitamos. Agradecemos a las escuelas, centros comunitarios y organizaciones que patrocinan y abren sus puertas para que niños y familias reconozcan su poder ancestral y honren su entorno."</p>
+    <p class="guild-quote reveal" data-es="&quot;Grandes historias requieren grandes alianzas. El Club Colibrí une raíces, identidades y el respeto por las tierras que hoy habitamos. Agradecemos a las escuelas, centros comunitarios y organizaciones que patrocinan y abren sus puertas para que niños y familias reconozcan su poder ancestral y honren su entorno.&quot;" data-en="&quot;Great stories require great alliances. Club Colibrí connects roots, identities, and respect for the lands we inhabit today. We thank the schools, community centers, and organizations that sponsor and open their doors so children and families can recognize their ancestral power and honor their environment.&quot;">"Grandes historias requieren grandes alianzas. El Club Colibrí une raíces, identidades y el respeto por las tierras que hoy habitamos. Agradecemos a las escuelas, centros comunitarios y organizaciones que patrocinan y abren sus puertas para que niños y familias reconozcan su poder ancestral y honren su entorno."</p>
 
     <div class="sanctuary reveal">
       <h3 data-es="¿Qué es un Santuario Aliado?" data-en="What is an Allied Sanctuary?">¿Qué es un Santuario Aliado?</h3>
@@ -1121,7 +804,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
     <div>
       <h4 data-es="Contacto" data-en="Contact">Contacto</h4>
       <ul class="footer-links">
-        <li><a href="mailto:clubcolibri.2018@gmail.com">clubcolibri.2018@gmail.com</a></li>
+        <li><a href="mailto:clucolibri.2018@gmail.com">clucolibri.2018@gmail.com</a></li>
         <li><a href="#contacto" data-es="Formulario de contacto" data-en="Contact form">Formulario de contacto</a></li>
       </ul>
     </div>
@@ -1291,7 +974,7 @@ function renderMissions() {
         </span>
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
-      <div class="mission-body"><div class="mission-body-inner"><div class="mission-content">${body}</div></div></div>
+      <div class="mission-body"><div class="mission-content">${body}</div></div>
     </div>`;
   }).join('');
 
@@ -1386,7 +1069,7 @@ lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
 /* ================= CONTACTO ================= */
-const EMAIL = 'clubcolibri.2018@gmail.com';
+const EMAIL = 'clucolibri.2018@gmail.com';
 const formPanel = document.getElementById('form-panel');
 document.getElementById('btn-abrir-formulario').addEventListener('click', () => {
   formPanel.classList.toggle('open');
