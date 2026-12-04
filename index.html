@@ -200,19 +200,126 @@ footer {background: #111; color: #fff; text-align: center; padding: 15px 0; font
   <!-- CONTENIDO PRINCIPAL -->
   <div class="main-content">
 
-    <!-- 1. INICIO -->
-    <header id="inicio" style="background: #4a69bd; padding: 60px 20px; text-align: center; color: white;">
-     <h1 data-es="Bienvenidos" data-en="Welcome">Bienvenidos</h1>
-<h2 style="color: #d4af37;" data-es="Club Colibrí Arts LLC" data-en="Club Colibrí Arts LLC">Club Colibrí Arts LLC</h2>
+    <!-- 1. INICIO (PORTADA RENOVADA) -->
+<header id="inicio" style="
+  background: radial-gradient(circle at top right, #232a42 0%, #141824 60%, #0d0f17 100%);
+  padding: 70px 25px 80px 25px;
+  text-align: center;
+  color: #ffffff;
+  border-bottom: 4px solid #d4af37;
+  position: relative;
+">
+  <!-- Etiqueta superior decorativa -->
+  <span data-es="✨ ARTE • CULTURA • INTELIGENCIA EMOCIONAL ✨" 
+        data-en="✨ ART • CULTURE • EMOTIONAL INTELLIGENCE ✨"
+        style="
+          display: inline-block;
+          background: rgba(212, 175, 55, 0.15);
+          color: #d4af37;
+          border: 1px solid rgba(212, 175, 55, 0.5);
+          padding: 6px 18px;
+          border-radius: 30px;
+          font-size: 0.85rem;
+          font-weight: bold;
+          letter-spacing: 1.5px;
+          margin-bottom: 18px;
+        ">
+    ✨ ARTE • CULTURA • INTELIGENCIA EMOCIONAL ✨
+  </span>
 
-    <div style="max-width: 500px; margin: 0 auto;">
-  <div class="video-container">
-    <iframe src="https://www.youtube-nocookie.com/embed/SFz_hIe1A1c?cc_load_policy=1&hl=en&cc_lang_pref=en" allowfullscreen></iframe>
-  </div>
-  <p data-es="Únete a la magia que despierta tus sentidos y comienza una aventura de emociones" data-en="Join the magic that awakens your senses and begins an adventure of emotions">
-    Únete a la magia que despierta tus sentidos y comienza una aventura de emociones
+  <!-- Título Principal -->
+  <h1 data-es="Bienvenidos a" 
+      data-en="Welcome to" 
+      style="
+        font-size: 1.6rem;
+        font-weight: 400;
+        margin: 0;
+        color: #e0e0e0;
+        letter-spacing: 1px;
+      ">
+    Bienvenidos a
+  </h1>
+
+  <h2 data-es="Club Colibrí Arts LLC" 
+      data-en="Club Colibrí Arts LLC" 
+      style="
+        color: #d4af37;
+        font-size: 3rem;
+        margin: 5px 0 18px 0;
+        letter-spacing: 1px;
+        text-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+      ">
+    Club Colibrí Arts LLC
+  </h2>
+
+  <!-- Subtítulo / Lema -->
+  <p data-es="Únete a la magia que despierta tus sentidos y comienza una aventura de emociones, historia viva y creación artesanal." 
+     data-en="Join the magic that awakens your senses and begins an adventure of emotions, living history, and handcrafted creation."
+     style="
+       max-width: 680px;
+       margin: 0 auto 32px auto;
+       font-size: 1.18rem;
+       line-height: 1.6;
+       color: #d1d5db;
+     ">
+    Únete a la magia que despierta tus sentidos y comienza una aventura de emociones, historia viva y creación artesanal.
   </p>
-</div>
+
+  <!-- Contenedor del Video con marco elegante -->
+  <div style="
+    max-width: 640px;
+    margin: 0 auto 35px auto;
+    padding: 10px;
+    background: linear-gradient(145deg, rgba(212, 175, 55, 0.4), rgba(255, 255, 255, 0.05));
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  ">
+    <div class="video-container" style="margin-bottom: 0; border-radius: 10px;">
+      <iframe src="https://www.youtube-nocookie.com/embed/SFz_hIe1A1c?cc_load_policy=1&hl=en&cc_lang_pref=en" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- Botones de Acción Rápida -->
+  <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+    <a href="#Misiones" 
+       data-es="🚀 Comenzar Misiones" 
+       data-en="🚀 Start Missions"
+       style="
+         background: #d4af37;
+         color: #111111;
+         text-decoration: none;
+         font-weight: bold;
+         padding: 14px 32px;
+         border-radius: 30px;
+         font-size: 1.05rem;
+         box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+         transition: transform 0.2s, background 0.3s;
+       "
+       onmouseover="this.style.background='#f1c40f'; this.style.transform='translateY(-2px)';"
+       onmouseout="this.style.background='#d4af37'; this.style.transform='translateY(0)';">
+      🚀 Comenzar Misiones
+    </a>
+
+    <a href="#tienda" 
+       data-es="🎨 Ver Kits y Museo" 
+       data-en="🎨 Explore Kits & Museum"
+       style="
+         background: transparent;
+         color: #ffffff;
+         border: 2px solid #d4af37;
+         text-decoration: none;
+         font-weight: bold;
+         padding: 12px 28px;
+         border-radius: 30px;
+         font-size: 1.05rem;
+         transition: background 0.3s, color 0.3s;
+       "
+       onmouseover="this.style.background='rgba(212, 175, 55, 0.15)';"
+       onmouseout="this.style.background='transparent';">
+      🎨 Ver Kits y Museo
+    </a>
+  </div>
+</header>
    
       <!-- 2. QUIÉNES SOMOS -->
 <section id="quienes-somos" style="padding: 60px 20px; max-width: 800px; margin: 0 auto; text-align: center;">
