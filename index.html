@@ -14,24 +14,68 @@
       scroll-behavior: smooth;
       display: flex;
     }
- /* BARRA LATERAL CON LOGO Y TONO AZUL CLARO */
+ /* BARRA LATERAL EN AZUL REY PROFUNDO Y VIBRANTE */
 .sidebar {
-  width: 275px;
-  background: linear-gradient(180deg, #d8e6f3 0%, #c4d8ec 100%);
-  color: #102a43;
+  width: 300px;
+  min-height: 100vh;
+  height: 100%;
+  background: linear-gradient(180deg, #2d55b5 0%, #1e3a8a 55%, #14265c 100%);
+  color: #ffffff;
   position: fixed;
   top: 0;
   left: 0;
-  height: 100vh;
+  bottom: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 18px;
-  padding-bottom: 20px;
-  box-shadow: 2px 0 8px rgba(16, 42, 67, 0.12);
-  border-right: 2px solid #9fbcd9;
+  padding-top: 20px;
+  padding-bottom: 24px;
+  box-shadow: 3px 0 14px rgba(10, 20, 50, 0.35);
+  border-right: 2px solid #d4af37;
   z-index: 1000;
   box-sizing: border-box;
+}
+
+/* LOGO DE 160PX CON CONTRASTE SOBRE AZUL PROFUNDO */
+.sidebar .logo {
+  width: 160px;
+  height: auto;
+  margin-bottom: 14px;
+  display: block;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.35));
+}
+
+/* LISTADO DE NAVEGACIÓN */
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.03rem;
+  letter-spacing: 0.3px;
+  padding: 11px 24px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.25s, color 0.25s, padding-left 0.25s;
+}
+
+.nav-links a:hover {
+  background: rgba(212, 175, 55, 0.24);
+  color: #ffe58f;
+  padding-left: 30px;
+}
+
+/* CONTENIDO PRINCIPAL ALINEADO A 300PX */
+.main-content {
+  margin-left: 300px;
+  width: calc(100% - 300px);
 }
 
 /* LOGO MÁS GRANDE */
@@ -179,10 +223,44 @@ footer {background: #111; color: #fff; text-align: center; padding: 15px 0; font
   <!-- Logo -->
   <img src="lg-removebg-preview.png" alt="Logo Club Colibrí" class="logo">
   
-  <!-- Botón de Cambio de Idioma -->
-  <button id="btn-idioma" onclick="cambiarIdioma()" style="background: #d4af37; color: #111; border: none; padding: 6px 14px; font-weight: bold; border-radius: 20px; cursor: pointer; margin-bottom: 12px; font-size: 0.85rem; transition: 0.3s;">
-    English 🇺🇸
-  </button>
+  /* BOTÓN DE IDIOMA CON BORDE DORADO GRUESO Y BRILLO */
+.lang-btn {
+  background: linear-gradient(135deg, #ffe58f 0%, #d4af37 60%, #b88b1e 100%);
+  color: #111827;
+  border: 3px solid #ffe89e;
+  border-radius: 28px;
+  padding: 10px 20px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  margin-bottom: 14px;
+  box-shadow:
+    0 0 14px rgba(255, 224, 125, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.75);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.lang-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 22px rgba(255, 232, 158, 0.85),
+    0 6px 16px rgba(212, 175, 55, 0.5),
+    inset 0 1px 3px rgba(255, 255, 255, 0.9);
+}
+
+.lang-btn:active {
+  transform: translateY(0);
+}
+.lang-btn:active {
+  transform: translateY(0);
+}
 
  <!-- MENÚ DE NAVEGACIÓN COMPLETO -->
   <nav class="nav-links">
@@ -323,24 +401,137 @@ footer {background: #111; color: #fff; text-align: center; padding: 15px 0; font
   </div>
 </header>
    
-      <!-- 2. QUIÉNES SOMOS -->
-<section id="quienes-somos" style="padding: 60px 20px; max-width: 800px; margin: 0 auto; text-align: center;">
-    <h2 data-es="¿Quiénes somos?" data-en="About Us">¿Quiénes somos?</h2>
-    <p data-es="Somos un espacio virtual, interactivo e inclusivo de encuentro. A través del arte y tu inteligencia creativa, la educación y la cultura, impulsamos la integración comunitaria, la convivencia familiar y la reconexión personal con tu inteligencia emocional." data-en="We are an inclusive cultural club dedicated to promoting artistic workshops, preserving historical memory through our digital museum, and offering a community gathering space." style="margin-bottom: 25px; font-size: 1.1rem; color: #555;">
-        Somos un espacio virtual, interactivo e inclusivo de encuentro. A través del arte y tu inteligencia creativa, la educación y la cultura, impulsamos la integración comunitaria, la convivencia familiar y la reconexión personal con tu inteligencia emocional.
-    </p>
-    <div style="max-width: 500px; margin: 0 auto;">
-        <div class="video-container">
-            <!-- Iframe configurado con los atributos de datos para cambiar entre español e inglés -->
-            <iframe data-es="https://www.youtube-nocookie.com/embed/o4QGwcZbG3U?cc_load_policy=1&hl=es&cc_lang_pref=es" 
-                    data-en="https://www.youtube-nocookie.com/embed/-EBfyMDeQY8?cc_load_policy=1&hl=en&cc_lang_pref=en" 
-                    src="https://www.youtube-nocookie.com/embed/o4QGwcZbG3U?cc_load_policy=1&hl=es&cc_lang_pref=es" 
-                    allowfullscreen>
-            </iframe>
-        </div>
-    </div>
-</section>
+     <!-- 2. QUIÉNES SOMOS (REFRESCADA) -->
+<section id="quienes-somos" style="
+  background: linear-gradient(180deg, #eef3fb 0%, #f8faff 100%);
+  padding: 65px 28px;
+  border-bottom: 3px solid #d4af37;
+">
+  <div style="
+    max-width: 920px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 40px 34px;
+    border-top: 5px solid #1e3a8a;
+    box-shadow: 0 12px 30px rgba(20, 38, 92, 0.09);
+  ">
+    <!-- Encabezado de sección -->
+    <div style="text-align: center; margin-bottom: 26px;">
+      <span data-es="NUESTRA IDENTIDAD"
+            data-en="OUR IDENTITY"
+            style="
+              display: inline-block;
+              background: rgba(30, 58, 138, 0.1);
+              color: #1e3a8a;
+              border: 1px solid rgba(30, 58, 138, 0.25);
+              padding: 5px 16px;
+              border-radius: 20px;
+              font-size: 0.8rem;
+              font-weight: 800;
+              letter-spacing: 1.5px;
+              margin-bottom: 10px;
+            ">
+        NUESTRA IDENTIDAD
+      </span>
 
+      <h2 data-es="¿Quiénes Somos?"
+          data-en="Who Are We?"
+          style="
+            color: #14265c;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 4px 0 10px 0;
+          ">
+        ¿Quiénes Somos?
+      </h2>
+
+      <div style="
+        width: 75px;
+        height: 4px;
+        background: linear-gradient(90deg, #1e3a8a, #d4af37);
+        margin: 0 auto;
+        border-radius: 2px;
+      "></div>
+    </div>
+
+    <!-- Párrafo principal -->
+    <p data-es="En Club Colibrí Arts LLC unimos el arte manual, la historia viva y la inteligencia emocional para crear experiencias bilingües que despiertan la curiosidad, fortalecen la identidad cultural y acompañan el crecimiento de niños, familias y comunidades."
+       data-en="At Club Colibrí Arts LLC, we bring together hands-on art, living history, and emotional intelligence to create bilingual experiences that spark curiosity, strengthen cultural identity, and support children, families, and communities."
+       style="
+         color: #24344d;
+         font-size: 1.1rem;
+         line-height: 1.75;
+         text-align: center;
+         max-width: 760px;
+         margin: 0 auto 30px auto;
+       ">
+      En Club Colibrí Arts LLC unimos el arte manual, la historia viva y la inteligencia emocional para crear experiencias bilingües que despiertan la curiosidad, fortalecen la identidad cultural y acompañan el crecimiento de niños, familias y comunidades.
+    </p>
+
+    <!-- Tres pilares visuales en tarjetas -->
+    <div style="
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 10px;
+    ">
+      <div style="
+        background: #f4f7fc;
+        border-left: 4px solid #1e3a8a;
+        border-radius: 12px;
+        padding: 20px;
+      ">
+        <h3 data-es="🎨 Arte y Oficio"
+            data-en="🎨 Art & Craft"
+            style="color: #1e3a8a; margin: 0 0 8px 0; font-size: 1.12rem; font-weight: 800;">
+          🎨 Arte y Oficio
+        </h3>
+        <p data-es="Réplicas en relieve, máscaras, títeres y kits creativos pensados para aprender haciendo."
+           data-en="Relief replicas, masks, puppets, and creative kits designed for learning by doing."
+           style="color: #334155; margin: 0; font-size: 0.96rem; line-height: 1.55;">
+          Réplicas en relieve, máscaras, títeres y kits creativos pensados para aprender haciendo.
+        </p>
+      </div>
+
+      <div style="
+        background: #f4f7fc;
+        border-left: 4px solid #d4af37;
+        border-radius: 12px;
+        padding: 20px;
+      ">
+        <h3 data-es="💛 Emociones y Valores"
+            data-en="💛 Emotions & Values"
+            style="color: #14265c; margin: 0 0 8px 0; font-size: 1.12rem; font-weight: 800;">
+          💛 Emociones y Valores
+        </h3>
+        <p data-es="Espacios seguros y lúdicos para reconocer emociones, empatía y fortaleza interior."
+           data-en="Safe, playful spaces to recognize emotions, empathy, and inner strength."
+           style="color: #334155; margin: 0; font-size: 0.96rem; line-height: 1.55;">
+          Espacios seguros y lúdicos para reconocer emociones, empatía y fortaleza interior.
+        </p>
+      </div>
+
+      <div style="
+        background: #f4f7fc;
+        border-left: 4px solid #2d55b5;
+        border-radius: 12px;
+        padding: 20px;
+      ">
+        <h3 data-es="🌎 Raíces y Comunidad"
+            data-en="🌎 Roots & Community"
+            style="color: #2d55b5; margin: 0 0 8px 0; font-size: 1.12rem; font-weight: 800;">
+          🌎 Raíces y Comunidad
+        </h3>
+        <p data-es="Puentes bilingües entre historia, relatos y participación para escuelas, bibliotecas y hogares."
+           data-en="Bilingual bridges across history, stories, and community participation for schools, libraries, and homes."
+           style="color: #334155; margin: 0; font-size: 0.96rem; line-height: 1.55;">
+          Puentes bilingües entre historia, relatos y participación para escuelas, bibliotecas y hogares.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- 3. PRESENTACIÓN (CON SU ESPACIO PARA VIDEO ABAJO DEL TEXTO) -->
 <section id="presentacion" style="padding: 60px 20px; background-color: #f1f2f6; text-align: center;">
     <h2 data-es="Presentación del Club" data-en="Club Presentation">Presentación del Club</h2>
