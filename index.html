@@ -297,7 +297,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
   padding:10px 4px 4px;font-weight:400;letter-spacing:.04em;
 }
 
-/* ============ MISIONES / ACORDEÓN ============ */
+/* ============ MISIONES / ACORDEÓN (FIX MÓVIL) ============ */
 .mission{border-top:1px solid var(--line)}
 .mission:last-of-type{border-bottom:1px solid var(--line)}
 .mission-head{
@@ -323,13 +323,32 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
   transition:transform .3s ease;
 }
 .mission.open .chevron{transform:rotate(180deg)}
+
 .mission-body{
-  display:grid;grid-template-rows:0fr;
+  display:grid;
+  grid-template-rows:0fr;
   transition:grid-template-rows .4s ease;
 }
-.mission.open .mission-body{grid-template-rows:1fr}
-.mission-body-inner{overflow:hidden}
-.mission-content{padding:8px 6px 40px;display:flex;flex-direction:column;gap:34px}
+.mission.open .mission-body{
+  grid-template-rows:1fr;
+}
+.mission-body-inner{
+  overflow:hidden;
+  min-height:0;
+}
+.mission.open .mission-body-inner{
+  overflow:visible;
+}
+.mission-content{
+  padding:0 6px;
+  display:flex;flex-direction:column;gap:34px;
+  opacity:0;
+  transition:opacity .3s ease,padding .35s ease;
+}
+.mission.open .mission-content{
+  padding:8px 6px 40px;
+  opacity:1;
+}
 .soon-tile{
   border:1.5px dashed rgba(206,168,78,.65);
   background:rgba(206,168,78,.06);
@@ -675,7 +694,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
       </div>
     </div>
 
-    <div class="reveal" id="missions-accordion">
+    <div id="missions-accordion">
       <!-- Las misiones se construyen desde datos en el script -->
     </div>
   </div>
@@ -710,7 +729,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
     <div class="video-grid wide reveal" id="vivencia-videos"></div>
     <div class="cta-panel reveal">
       <svg class="greca" viewBox="0 0 120 12" aria-hidden="true" style="margin:0"><rect width="120" height="12" fill="url(#greca)"/></svg>
-      <h3 data-es="Experiencia Sensorial y Reflexiva" data-en="Sensory &amp; Reflective Experience">Experiencia Sensorial y Reflexiva</h3>
+      <h3 data-es="Experiencia Sensorial y Reflexiva" data-en="Sensory & Reflective Experience">Experiencia Sensorial y Reflexiva</h3>
       <p data-es="Sumérgete en la narrativa, la música precolonial y el modelado en arcilla viva para un aprendizaje integral." data-en="Immerse yourself in storytelling, pre-Columbian music, and live clay modeling for comprehensive learning.">Sumérgete en la narrativa, la música precolonial y el modelado en arcilla viva para un aprendizaje integral.</p>
       <a href="#contacto" class="btn-gold" data-es="Participar en una Vivencia" data-en="Join an Experience">Participar en una Vivencia</a>
     </div>
@@ -777,7 +796,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
           </div>
           <div class="form-actions">
             <button class="btn-cancel" type="button" id="btn-cerrar-formulario" data-es="Cancelar" data-en="Cancel">Cancelar</button>
-            <button class="btn-gold" type="submit" data-es="Abrir correo y enviar" data-en="Open mail &amp; send">Abrir correo y enviar</button>
+            <button class="btn-gold" type="submit" data-es="Abrir correo y enviar" data-en="Open mail & send">Abrir correo y enviar</button>
           </div>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
@@ -793,7 +812,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
       <span class="mini-title" data-es="Alianzas" data-en="Alliances">Alianzas</span>
       <h2 style="margin-top:14px" data-es="Gremios Aliados" data-en="Allied Guilds">Gremios Aliados</h2>
     </div>
-    <p class="guild-quote reveal" data-es="&quot;Grandes historias requieren grandes alianzas. El Club Colibrí une raíces, identidades y el respeto por las tierras que hoy habitamos. Agradecemos a las escuelas, centros comunitarios y organizaciones que patrocinan y abren sus puertas para que niños y familias reconozcan su poder ancestral y honren su entorno.&quot;" data-en="&quot;Great stories require great alliances. Club Colibrí connects roots, identities, and respect for the lands we inhabit today. We thank the schools, community centers, and organizations that sponsor and open their doors so children and families can recognize their ancestral power and honor their environment.&quot;">"Grandes historias requieren grandes alianzas. El Club Colibrí une raíces, identidades y el respeto por las tierras que hoy habitamos. Agradecemos a las escuelas, centros comunitarios y organizaciones que patrocinan y abren sus puertas para que niños y familias reconozcan su poder ancestral y honren su entorno."</p>
+    <p class="guild-quote reveal" data-es=""Grandes historias requieren grandes alianzas. El Club Colibrí une raíces, identidades y el respeto por las tierras que hoy habitamos. Agradecemos a las escuelas, centros comunitarios y organizaciones que patrocinan y abren sus puertas para que niños y familias reconozcan su poder ancestral y honren su entorno."" data-en=""Great stories require great alliances. Club Colibrí connects roots, identities, and respect for the lands we inhabit today. We thank the schools, community centers, and organizations that sponsor and open their doors so children and families can recognize their ancestral power and honor their environment."">"Grandes historias requieren grandes alianzas. El Club Colibrí une raíces, identidades y el respeto por las tierras que hoy habitamos. Agradecemos a las escuelas, centros comunitarios y organizaciones que patrocinan y abren sus puertas para que niños y familias reconozcan su poder ancestral y honren su entorno."</p>
 
     <div class="sanctuary reveal">
       <h3 data-es="¿Qué es un Santuario Aliado?" data-en="What is an Allied Sanctuary?">¿Qué es un Santuario Aliado?</h3>
@@ -963,7 +982,7 @@ function videoCardHTML(o) {
     ? `<h4 data-es="${o.title.es}" data-en="${o.title.en}">${o.title.es}</h4>` : '';
   const desc = o.desc
     ? `<p class="desc" data-es="${o.desc.es}" data-en="${o.desc.en}">${o.desc.es}</p>` : '';
-  const safeTitle = (o.title ? o.title.es : 'Video').replace(/"/g, '&quot;');
+  const safeTitle = (o.title ? o.title.es : 'Video').replace(/"/g, '"');
   return `<div class="video-card">
     ${eyebrow}${title}
     <div class="video-shell">
@@ -1030,7 +1049,7 @@ function renderMissions() {
         </span>
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
-      <div class="mission-body"><div class="mission-content">${body}</div></div>
+      <div class="mission-body"><div class="mission-body-inner"><div class="mission-content">${body}</div></div></div>
     </div>`;
   }).join('');
 
