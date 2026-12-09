@@ -1008,24 +1008,75 @@ const MISSIONS = [
   {
     num: 'I',
     name: { es: 'Primera Misión', en: 'First Mission' },
-    sub: { es: 'Historias · Niveles 1–4', en: 'Stories · Levels 1–4' },
+    sub: { es: 'Niveles e Historias · 1–4', en: 'Levels & Stories · 1–4' },
     intro: { es: 'JZ7CEx376UQ', en: 'eQX_woaSyD8' },
     levels: [
-      { es: 'pzmE3b3XUuU', en: 'UyNA4F6OxvE' },
-      { es: 'ZatXSkgObXU', en: 'BqmQSgwPvtQ' },
-      { es: 'qLGJobG_atc', en: 'E38TBS7mjJI' },
-      { es: 'ZeNbY8yWT9o', en: 'X2xAvGmPqps' }
+      {
+        eyebrow: { es: 'NIVEL 1 · PRIMERA MISIÓN', en: 'LEVEL 1 · FIRST MISSION' },
+        title: { es: 'Nivel 1', en: 'Level 1' },
+        es: 'pzmE3b3XUuU',
+        en: 'UyNA4F6OxvE'
+      },
+      {
+        eyebrow: { es: 'NIVEL 1 · HISTORIA BIOLÓGICA', en: 'LEVEL 1 · BIOLOGICAL HISTORY' },
+        title: { es: 'Historia Biológica', en: 'Biological History' },
+        es: '-KY236gVIpU',
+        en: 'nLu73hfF8yg',
+        desc: {
+          es: 'Reconociendo que nuestra diversidad biológica está bellamente ligada: de forma universal e igualitaria.',
+          en: 'Recognizing that our biological diversity is beautifully linked: universally and equally.'
+        }
+      },
+      {
+        eyebrow: { es: 'NIVEL 2 · PRIMERA MISIÓN', en: 'LEVEL 2 · FIRST MISSION' },
+        title: { es: 'Nivel 2', en: 'Level 2' },
+        es: 'ZatXSkgObXU',
+        en: 'BqmQSgwPvtQ'
+      },
+      {
+        eyebrow: { es: 'NIVEL 2 · HISTORIA CULTURAL', en: 'LEVEL 2 · CULTURAL HISTORY' },
+        title: { es: 'Historia Cultural', en: 'Cultural History' },
+        es: 'FZO7w7Y_pVM',
+        en: 'K_Ho9JprlCQ',
+        desc: {
+          es: 'Conectamos con el legado de las naciones originarias de Norteamérica (Native Americans) y las civilizaciones prehispánicas para valorar el patrimonio de la tierra que habitamos.',
+          en: 'We connect with the legacy of the original nations of North America (Native Americans) and pre-Hispanic civilizations to value the heritage of the land we inhabit.'
+        }
+      },
+      {
+        eyebrow: { es: 'NIVEL 3 · PRIMERA MISIÓN', en: 'LEVEL 3 · FIRST MISSION' },
+        title: { es: 'Nivel 3', en: 'Level 3' },
+        es: 'qLGJobG_atc',
+        en: 'E38TBS7mjJI'
+      },
+      {
+        eyebrow: { es: 'NIVEL 3 · HISTORIA FAMILIAR', en: 'LEVEL 3 · FAMILY HISTORY' },
+        title: { es: 'Historia Familiar', en: 'Family History' },
+        es: '7JhTOmi05nY',
+        en: 'rwoM3YCc76g',
+        desc: {
+          es: 'Fomentamos el diálogo en el hogar y preservamos las hermosas raíces que nos transmiten nuestros padres y abuelos.',
+          en: 'We foster dialogue at home and preserve the beautiful roots transmitted by our parents and grandparents.'
+        }
+      },
+      {
+        eyebrow: { es: 'NIVEL 4 · PRIMERA MISIÓN', en: 'LEVEL 4 · FIRST MISSION' },
+        title: { es: 'Nivel 4', en: 'Level 4' },
+        es: 'ZeNbY8yWT9o',
+        en: 'X2xAvGmPqps'
+      },
+      {
+        eyebrow: { es: 'NIVEL 4 · HISTORIA PERSONAL', en: 'LEVEL 4 · PERSONAL HISTORY' },
+        title: { es: 'Historia Personal', en: 'Personal History' },
+        es: 'lHir7eBFFkI',
+        en: 'SEVpjKsdzl4',
+        desc: {
+          es: 'Comprendemos el legado de nuestros antepasados, conectando con nuestras propias emociones y rompiendo paradigmas para ser una mejor versión y dejar una huella local.',
+          en: 'We understand the legacy of our ancestors, connecting with our own emotions and breaking paradigms to become a better version of ourselves and leave a local mark.'
+        }
+      }
     ],
-    stories: [
-      { title: { es: 'Historia Biológica', en: 'Biological History' }, es: '-KY236gVIpU', en: 'nLu73hfF8yg',
-        desc: { es: 'Reconociendo que nuestra diversidad biológica está bellamente ligada: de forma universal e igualitaria.', en: 'Recognizing that our biological diversity is beautifully linked: universally and equally.' } },
-      { title: { es: 'Historia Cultural', en: 'Cultural History' }, es: 'FZO7w7Y_pVM', en: 'K_Ho9JprlCQ',
-        desc: { es: 'Conectamos con el legado de las naciones originarias de Norteamérica (Native Americans) y las civilizaciones prehispánicas para valorar el patrimonio de la tierra que habitamos.', en: 'We connect with the legacy of the original nations of North America (Native Americans) and pre-Hispanic civilizations to value the heritage of the land we inhabit.' } },
-      { title: { es: 'Historia Familiar', en: 'Family History' }, es: '7JhTOmi05nY', en: 'rwoM3YCc76g',
-        desc: { es: 'Fomentamos el diálogo en el hogar y preservamos las hermosas raíces que nos transmiten nuestros padres y abuelos.', en: 'We foster dialogue at home and preserve the beautiful roots transmitted by our parents and grandparents.' } },
-      { title: { es: 'Historia Personal', en: 'Personal History' }, es: 'lHir7eBFFkI', en: 'SEVpjKsdzl4',
-        desc: { es: 'Comprendemos el legado de nuestros antepasados, conectando con nuestras propias emociones y rompiendo paradigmas para ser una mejor versión y dejar una huella local.', en: 'We understand the legacy of our ancestors, connecting with our own emotions and breaking paradigms to become a better version of ourselves and leave a local mark.' } }
-    ]
+    stories: null
   },
   {
     num: 'II',
@@ -1074,17 +1125,6 @@ const MISSIONS = [
   }
 ];
 
-const UPCOMING = [
-  { title: { es: 'Calaveritas Mexicanas', en: 'Mexican Calaveritas' }, es: 'pWDcQrQ_hHM', en: '1jFaaNhDYiI' },
-  { title: { es: 'Vídeo Clase Día de Muertos', en: 'Day of the Dead Class Video' }, es: 'ftN3IMkelao', en: 'RMJtxaNd9L0' }
-];
-const UPCOMING_SINGLE = { title: { es: 'Clase Calaveritas', en: 'Calaveritas Class' }, es: 'GtbxB1k-vKg', en: 'RMJtxaNd9L0' };
-
-const VIVENCIA = [
-  { title: { es: 'Presentación General', en: 'General Presentation' }, es: 'a0eZ9W9HoSk', en: 'a0eZ9W9HoSk' },
-  { title: { es: 'Tecnología y Emoción 1', en: 'Technology and Emotion 1' }, es: 'jqS8hOGPBTw', en: 'jqS8hOGPBTw' }
-];
-
 /* ================= RENDER ================= */
 function videoCardHTML(o) {
   const eyebrow = o.eyebrow
@@ -1130,9 +1170,9 @@ function renderMissions() {
         })}
       </div>`;
       const levelCards = m.levels.map((l, i) => videoCardHTML({
-        eyebrow: { es: `${m.name.es.toUpperCase()}`, en: `${m.name.en.toUpperCase()}` },
+        eyebrow: l.eyebrow || { es: `${m.name.es.toUpperCase()}`, en: `${m.name.en.toUpperCase()}` },
         title: l.title || { es: `Nivel ${i + 1}`, en: `Level ${i + 1}` },
-        es: l.es, en: l.en
+        es: l.es, en: l.en, desc: l.desc
       })).join('');
       let extra = '';
       if (m.extra) {
@@ -1148,7 +1188,9 @@ function renderMissions() {
           title: s.title, es: s.es, en: s.en, desc: s.desc
         })).join('')}</div>`;
       }
-      const lvDivider = `<div class="mission-divider"><span data-es="Niveles" data-en="Levels">Niveles</span></div>`;
+      const lvDivider = m.num === 'I'
+        ? `<div class="mission-divider"><span data-es="Niveles e Historias" data-en="Levels & Stories">Niveles e Historias</span></div>`
+        : `<div class="mission-divider"><span data-es="Niveles" data-en="Levels">Niveles</span></div>`;
       body = `${intro}${lvDivider}<div class="video-grid">${levelCards}</div>${extra}${stories}`;
     }
     return `<div class="mission${idx === 0 ? ' open' : ''}">
