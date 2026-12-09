@@ -1227,7 +1227,6 @@ function renderVideoGroups() {
   document.getElementById('upcoming-single').innerHTML = videoCardHTML({ title: UPCOMING_SINGLE.title, es: UPCOMING_SINGLE.es, en: UPCOMING_SINGLE.en });
   document.getElementById('vivencia-videos').innerHTML = VIVENCIA.map(v => videoCardHTML({ title: v.title, es: v.es, en: v.en })).join('');
 }
-
 renderMissions();
 renderVideoGroups();
 
@@ -1271,7 +1270,12 @@ mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => 
 
 /* ================= REVEAL ================= */
 const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
@@ -1280,7 +1284,8 @@ const lb = document.getElementById('lightbox');
 const lbImg = document.getElementById('lb-img');
 const lbCap = document.getElementById('lb-caption');
 function openLightbox(src, caption) {
-  lbImg.src = src; lbImg.alt = caption;
+  lbImg.src = src;
+  lbImg.alt = caption;
   lbCap.textContent = caption;
   lb.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -1297,8 +1302,12 @@ document.querySelectorAll('.gallery figure').forEach(fig => {
   });
 });
 document.getElementById('lb-close').addEventListener('click', closeLightbox);
-lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+lb.addEventListener('click', e => {
+  if (e.target === lb) closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+});
 
 /* ================= CONTACTO ================= */
 const EMAIL = 'clucolibri.2018@gmail.com';
@@ -1308,20 +1317,23 @@ document.getElementById('btn-abrir-formulario').addEventListener('click', () => 
   if (formPanel.classList.contains('open')) document.getElementById('contacto-nombre').focus();
 });
 document.getElementById('btn-cerrar-formulario').addEventListener('click', () => formPanel.classList.remove('open'));
-
 document.getElementById('btn-copiar-correo').addEventListener('click', async function () {
   const orig = this.textContent;
   try {
     await navigator.clipboard.writeText(EMAIL);
   } catch {
     const ta = document.createElement('textarea');
-    ta.value = EMAIL; document.body.appendChild(ta); ta.select();
-    document.execCommand('copy'); ta.remove();
+    ta.value = EMAIL;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
   }
   this.textContent = idiomaActual === 'es' ? '¡Copiado!' : 'Copied!';
-  setTimeout(() => { this.textContent = orig; }, 1800);
+  setTimeout(() => {
+    this.textContent = orig;
+  }, 1800);
 });
-
 document.getElementById('form-contacto').addEventListener('submit', e => {
   e.preventDefault();
   const nombre = document.getElementById('contacto-nombre').value.trim();
@@ -1330,12 +1342,11 @@ document.getElementById('form-contacto').addEventListener('submit', e => {
   const subject = encodeURIComponent(`Mensaje desde la web — ${nombre}`);
   const body = encodeURIComponent(`${mensaje}\n\n— ${nombre}\n${correo}`);
   const status = document.getElementById('form-status');
-  status.textContent = idiomaActual === 'es'
-    ? 'Abriendo tu correo con el mensaje listo para enviar…'
-    : 'Opening your email app with the message ready to send…';
+  status.textContent = idiomaActual === 'es' ? 'Abriendo tu correo con el mensaje listo para enviar…' : 'Opening your email app with the message ready to send…';
   status.style.display = 'block';
   window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
 });
 </script>
 </body>
 </html>
+
