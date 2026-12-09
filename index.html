@@ -297,7 +297,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
   padding:10px 4px 4px;font-weight:400;letter-spacing:.04em;
 }
 
-/* ============ MISIONES / ACORDEÓN (FIX MÓVIL) ============ */
+/* ============ MISIONES / ACORDEÓN ============ */
 .mission{border-top:1px solid var(--line)}
 .mission:last-of-type{border-bottom:1px solid var(--line)}
 .mission-head{
@@ -565,7 +565,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
     <div class="hero-media reveal">
       <div class="frame">
         <div class="video-shell">
-          <iframe src="https://www.youtube-nocookie.com/embed/SFz_hIe1A1c?cc_load_policy=1&hl=es&cc_lang_pref=es&rel=0"
+          <iframe src="https://www.youtube-nocookie.com/embed/o4QGwcZbG3U?cc_load_policy=1&hl=es&cc_lang_pref=es&rel=0"
                   title="Video de bienvenida — Club Colibrí"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerpolicy="strict-origin-when-cross-origin"
@@ -573,7 +573,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
         </div>
       </div>
       <div class="video-fallback">
-        <a href="https://www.youtube.com/watch?v=SFz_hIe1A1c" target="_blank" rel="noopener noreferrer" data-es="Ver en YouTube ↗" data-en="Watch on YouTube ↗">Ver en YouTube ↗</a>
+        <a href="https://www.youtube.com/watch?v=o4QGwcZbG3U" target="_blank" rel="noopener noreferrer" data-es="Ver en YouTube ↗" data-en="Watch on YouTube ↗">Ver en YouTube ↗</a>
       </div>
     </div>
   </div>
@@ -678,17 +678,17 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
     </div>
     <div class="reveal" style="max-width:840px;margin:0 auto 54px">
       <div class="video-shell">
-        <iframe data-es="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es&rel=0"
+        <iframe data-es="https://www.youtube-nocookie.com/embed/1Dbxeaacw-A?cc_load_policy=1&hl=es&cc_lang_pref=es&rel=0"
                 data-en="https://www.youtube-nocookie.com/embed/1Dbxeaacw-A?cc_load_policy=1&hl=en&cc_lang_pref=en&rel=0"
-                src="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es&rel=0"
+                src="https://www.youtube-nocookie.com/embed/1Dbxeaacw-A?cc_load_policy=1&hl=es&cc_lang_pref=es&rel=0"
                 title="Misiones"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin"
                 loading="lazy" allowfullscreen></iframe>
       </div>
       <div class="video-fallback">
-        <a href="https://www.youtube.com/watch?v=OtqDgy4953Q"
-           data-url-es="https://www.youtube.com/watch?v=OtqDgy4953Q"
+        <a href="https://www.youtube.com/watch?v=1Dbxeaacw-A"
+           data-url-es="https://www.youtube.com/watch?v=1Dbxeaacw-A"
            data-url-en="https://www.youtube.com/watch?v=1Dbxeaacw-A"
            target="_blank" rel="noopener noreferrer" data-es="Ver en YouTube ↗" data-en="Watch on YouTube ↗">Ver en YouTube ↗</a>
       </div>
@@ -900,21 +900,44 @@ const MISSIONS = [
     sub: { es: 'Historias · Niveles 1–4', en: 'Stories · Levels 1–4' },
     intro: { es: 'JZ7CEx376UQ', en: 'eQX_woaSyD8' },
     levels: [
-      { es: 'pzmE3b3XUuU', en: 'UyNA4F6OxvE' },
-      { es: 'ZatXSkgObXU', en: 'BqmQSgwPvtQ' },
-      { es: 'qLGJobG_atc', en: 'E38TBS7mjJI' },
-      { es: 'ZeNbY8yWT9o', en: 'X2xAvGmPqps' }
+      {
+        title: { es: 'Nivel 1: Historia Biológica', en: 'Level 1: Biological History' },
+        es: 'pzmE3b3XUuU',
+        en: 'UyNA4F6OxvE',
+        desc: {
+          es: 'Reconociendo que nuestra diversidad biológica está bellamente ligada: de forma universal e igualitaria.',
+          en: 'Recognizing that our biological diversity is beautifully linked: universally and equally.'
+        }
+      },
+      {
+        title: { es: 'Nivel 2: Historia Cultural', en: 'Level 2: Cultural History' },
+        es: 'ZatXSkgObXU',
+        en: 'BqmQSgwPvtQ',
+        desc: {
+          es: 'Conectamos con el legado de las naciones originarias de Norteamérica (Native Americans) y las civilizaciones prehispánicas para valorar el patrimonio de la tierra que habitamos.',
+          en: 'We connect with the legacy of the original nations of North America (Native Americans) and pre-Hispanic civilizations to value the heritage of the land we inhabit.'
+        }
+      },
+      {
+        title: { es: 'Nivel 3: Historia Familiar', en: 'Level 3: Family History' },
+        es: 'qLGJobG_atc',
+        en: 'E38TBS7mjJI',
+        desc: {
+          es: 'Fomentamos el diálogo en el hogar y preservamos las hermosas raíces que nos transmiten nuestros padres y abuelos.',
+          en: 'We foster dialogue at home and preserve the beautiful roots transmitted by our parents and grandparents.'
+        }
+      },
+      {
+        title: { es: 'Nivel 4: Historia Personal', en: 'Level 4: Personal History' },
+        es: 'ZeNbY8yWT9o',
+        en: 'X2xAvGmPqps',
+        desc: {
+          es: 'Comprendemos el legado de nuestros antepasados, conectando con nuestras propias emociones y rompiendo paradigmas para ser una mejor versión y dejar una huella local.',
+          en: 'We understand the legacy of our ancestors, connecting with our own emotions and breaking paradigms to become a better version of ourselves and leave a local mark.'
+        }
+      }
     ],
-    stories: [
-      { title: { es: 'Historia Biológica', en: 'Biological History' }, es: '-KY236gVIpU', en: 'nLu73hfF8yg',
-        desc: { es: 'Reconociendo que nuestra diversidad biológica está bellamente ligada: de forma universal e igualitaria.', en: 'Recognizing that our biological diversity is beautifully linked: universally and equally.' } },
-      { title: { es: 'Historia Cultural', en: 'Cultural History' }, es: 'FZO7w7Y_pVM', en: 'K_Ho9JprlCQ',
-        desc: { es: 'Conectamos con el legado de las naciones originarias de Norteamérica (Native Americans) y las civilizaciones prehispánicas para valorar el patrimonio de la tierra que habitamos.', en: 'We connect with the legacy of the original nations of North America (Native Americans) and pre-Hispanic civilizations to value the heritage of the land we inhabit.' } },
-      { title: { es: 'Historia Familiar', en: 'Family History' }, es: '7JhTOmi05nY', en: 'rwoM3YCc76g',
-        desc: { es: 'Fomentamos el diálogo en el hogar y preservamos las hermosas raíces que nos transmiten nuestros padres y abuelos.', en: 'We foster dialogue at home and preserve the beautiful roots transmitted by our parents and grandparents.' } },
-      { title: { es: 'Historia Personal', en: 'Personal History' }, es: 'lHir7eBFFkI', en: 'SEVpjKsdzl4',
-        desc: { es: 'Comprendemos el legado de nuestros antepasados, conectando con nuestras propias emociones y rompiendo paradigmas para ser una mejor versión y dejar una huella local.', en: 'We understand the legacy of our ancestors, connecting with our own emotions and breaking paradigms to become a better version of ourselves and leave a local mark.' } }
-    ]
+    stories: null
   },
   {
     num: 'II',
@@ -1021,7 +1044,9 @@ function renderMissions() {
       const levelCards = m.levels.map((l, i) => videoCardHTML({
         eyebrow: { es: `${m.name.es.toUpperCase()}`, en: `${m.name.en.toUpperCase()}` },
         title: l.title || { es: `Nivel ${i + 1}`, en: `Level ${i + 1}` },
-        es: l.es, en: l.en
+        es: l.es,
+        en: l.en,
+        desc: l.desc
       })).join('');
       let extra = '';
       if (m.extra) {
