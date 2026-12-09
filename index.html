@@ -8,7 +8,7 @@
 <meta property="og:title" content="Club Colibrí Arts LLC">
 <meta property="og:description" content="Únete a la magia que despierta tus sentidos y comienza una aventura de emociones.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="lg-removebg-preview.png">
+<link rel="icon" type="image/png" href="img/lg-removebg-preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -237,18 +237,6 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .video-shell iframe{
   position:absolute;inset:0;width:100%;height:100%;border:0;
 }
-.video-fallback{
-  margin-top:8px;
-  font-size:.82rem;
-  text-align:right;
-}
-.video-fallback a{
-  color:var(--gold-deep);
-  text-decoration:none;
-  font-weight:500;
-}
-.video-fallback a:hover{text-decoration:underline}
-.section-dark .video-fallback a{color:var(--gold)}
 .video-card{
   background:#fff;
   border:1px solid var(--line);
@@ -323,32 +311,13 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
   transition:transform .3s ease;
 }
 .mission.open .chevron{transform:rotate(180deg)}
-
 .mission-body{
-  display:grid;
-  grid-template-rows:0fr;
+  display:grid;grid-template-rows:0fr;
   transition:grid-template-rows .4s ease;
 }
-.mission.open .mission-body{
-  grid-template-rows:1fr;
-}
-.mission-body-inner{
-  overflow:hidden;
-  min-height:0;
-}
-.mission.open .mission-body-inner{
-  overflow:visible;
-}
-.mission-content{
-  padding:0 6px;
-  display:flex;flex-direction:column;gap:34px;
-  opacity:0;
-  transition:opacity .3s ease,padding .35s ease;
-}
-.mission.open .mission-content{
-  padding:8px 6px 40px;
-  opacity:1;
-}
+.mission.open .mission-body{grid-template-rows:1fr}
+.mission-body-inner{overflow:hidden}
+.mission-content{padding:8px 6px 40px;display:flex;flex-direction:column;gap:34px}
 .soon-tile{
   border:1.5px dashed rgba(206,168,78,.65);
   background:rgba(206,168,78,.06);
@@ -377,6 +346,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
 
 /* ============ CONTACTO ============ */
 .contact-wrap{max-width:640px;margin:0 auto}
+.contact-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
 .copy-line{
   margin-top:26px;
   border:1.5px dashed var(--gold);
@@ -512,7 +482,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
 <header class="site-header on-dark" id="site-header">
   <nav class="nav-bar" aria-label="Principal">
     <a class="brand" href="#inicio">
-      <img src="lg-removebg-preview.png" alt="Logo Club Colibrí" width="42" height="42">
+      <img src="img/lg-removebg-preview.png" alt="Logo Club Colibrí" width="42" height="42">
       <span class="brand-name">Club Colibrí</span>
     </a>
     <ul class="nav-links">
@@ -565,15 +535,8 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
     <div class="hero-media reveal">
       <div class="frame">
         <div class="video-shell">
-          <iframe src="https://www.youtube-nocookie.com/embed/SFz_hIe1A1c?cc_load_policy=1&hl=es&cc_lang_pref=es&rel=0"
-                  title="Video de bienvenida — Club Colibrí"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allowfullscreen></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/SFz_hIe1A1c?cc_load_policy=1&hl=es&cc_lang_pref=es" title="Video de bienvenida — Club Colibrí" allowfullscreen></iframe>
         </div>
-      </div>
-      <div class="video-fallback">
-        <a href="https://www.youtube.com/watch?v=SFz_hIe1A1c" target="_blank" rel="noopener noreferrer" data-es="Ver en YouTube ↗" data-en="Watch on YouTube ↗">Ver en YouTube ↗</a>
       </div>
     </div>
   </div>
@@ -590,19 +553,10 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
     </div>
     <div class="reveal">
       <div class="video-shell">
-        <iframe data-es="https://www.youtube-nocookie.com/embed/o4QGwcZbG3U?cc_load_policy=1&hl=es&cc_lang_pref=es&rel=0"
-                data-en="https://www.youtube-nocookie.com/embed/-EBfyMDeQY8?cc_load_policy=1&hl=en&cc_lang_pref=en&rel=0"
-                src="https://www.youtube-nocookie.com/embed/o4QGwcZbG3U?cc_load_policy=1&hl=es&cc_lang_pref=es&rel=0"
-                title="¿Quiénes somos?"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="video-fallback">
-        <a href="https://www.youtube.com/watch?v=o4QGwcZbG3U"
-           data-url-es="https://www.youtube.com/watch?v=o4QGwcZbG3U"
-           data-url-en="https://www.youtube.com/watch?v=-EBfyMDeQY8"
-           target="_blank" rel="noopener noreferrer" data-es="Ver en YouTube ↗" data-en="Watch on YouTube ↗">Ver en YouTube ↗</a>
+        <iframe data-es="https://www.youtube-nocookie.com/embed/o4QGwcZbG3U?cc_load_policy=1&hl=es&cc_lang_pref=es"
+                data-en="https://www.youtube-nocookie.com/embed/-EBfyMDeQY8?cc_load_policy=1&hl=en&cc_lang_pref=en"
+                src="https://www.youtube-nocookie.com/embed/o4QGwcZbG3U?cc_load_policy=1&hl=es&cc_lang_pref=es"
+                title="¿Quiénes somos?" loading="lazy" allowfullscreen></iframe>
       </div>
     </div>
   </div>
@@ -620,19 +574,10 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
     </div>
     <div class="reveal" style="max-width:800px;margin:40px auto 0">
       <div class="video-shell">
-        <iframe data-es="https://www.youtube-nocookie.com/embed/-s_Fn664R-s?cc_load_policy=1&hl=es&cc_lang_pref=es&rel=0"
-                data-en="https://www.youtube-nocookie.com/embed/R3fEQV2NBAk?cc_load_policy=1&hl=en&cc_lang_pref=en&rel=0"
-                src="https://www.youtube-nocookie.com/embed/-s_Fn664R-s?cc_load_policy=1&hl=es&cc_lang_pref=es&rel=0"
-                title="Presentación del Club"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="video-fallback">
-        <a href="https://www.youtube.com/watch?v=-s_Fn664R-s"
-           data-url-es="https://www.youtube.com/watch?v=-s_Fn664R-s"
-           data-url-en="https://www.youtube.com/watch?v=R3fEQV2NBAk"
-           target="_blank" rel="noopener noreferrer" data-es="Ver en YouTube ↗" data-en="Watch on YouTube ↗">Ver en YouTube ↗</a>
+        <iframe data-es="https://www.youtube-nocookie.com/embed/-s_Fn664R-s?cc_load_policy=1&hl=es&cc_lang_pref=es"
+                data-en="https://www.youtube-nocookie.com/embed/R3fEQV2NBAk?cc_load_policy=1&hl=en&cc_lang_pref=en"
+                src="https://www.youtube-nocookie.com/embed/-s_Fn664R-s?cc_load_policy=1&hl=es&cc_lang_pref=es"
+                title="Presentación del Club" loading="lazy" allowfullscreen></iframe>
       </div>
     </div>
   </div>
@@ -649,18 +594,18 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
       <p class="lead" style="margin-left:auto;margin-right:auto" data-es="Recorrido por piezas y relieves prehispánicos modelados artesanalmente." data-en="A journey through handcrafted pre-Hispanic pieces and reliefs.">Recorrido por piezas y relieves prehispánicos modelados artesanalmente.</p>
     </div>
     <div class="gallery reveal">
-      <figure><div class="img-wrap"><img src="carita_sonriente.jpg" alt="Carita Sonriente" loading="lazy" decoding="async"></div><figcaption data-es="Carita Sonriente" data-en="Smiling Face">Carita Sonriente</figcaption></figure>
-      <figure><div class="img-wrap"><img src="guardiana_maya.jpg" alt="Guardiana Maya" loading="lazy" decoding="async"></div><figcaption data-es="Guardiana Maya" data-en="Mayan Guardian">Guardiana Maya</figcaption></figure>
-      <figure><div class="img-wrap"><img src="museo_calen.jpg" alt="Calendario" loading="lazy" decoding="async"></div><figcaption data-es="Calendario" data-en="Calendar">Calendario</figcaption></figure>
-      <figure><div class="img-wrap"><img src="mayacarachico.jpg" alt="Relieve Maya" loading="lazy" decoding="async"></div><figcaption data-es="Relieve Maya" data-en="Mayan Relief">Relieve Maya</figcaption></figure>
-      <figure><div class="img-wrap"><img src="mediano_rey.jpg" alt="Rey Mediano" loading="lazy" decoding="async"></div><figcaption data-es="Rey Mediano" data-en="Medium King">Rey Mediano</figcaption></figure>
-      <figure><div class="img-wrap"><img src="inflablecatrina.jpg" alt="Catrina Inflable" loading="lazy" decoding="async"></div><figcaption data-es="Catrina Inflable" data-en="Inflatable Catrina">Catrina Inflable</figcaption></figure>
-      <figure><div class="img-wrap"><img src="expoc_biblioteca.jpg" alt="Exposición" loading="lazy" decoding="async"></div><figcaption data-es="Exposición" data-en="Exhibition">Exposición</figcaption></figure>
-      <figure><div class="img-wrap"><img src="kitsbien.jpg" alt="Kits Educativos" loading="lazy" decoding="async"></div><figcaption data-es="Kits Educativos" data-en="Educational Kits">Kits Educativos</figcaption></figure>
-      <figure><div class="img-wrap"><img src="mascara_papel.jpg" alt="Máscara de Papel" loading="lazy" decoding="async"></div><figcaption data-es="Máscara de Papel" data-en="Paper Mask">Máscara de Papel</figcaption></figure>
-      <figure><div class="img-wrap"><img src="mayasentado_chico.jpg" alt="Relieve Maya" loading="lazy" decoding="async"></div><figcaption data-es="Relieve Maya" data-en="Mayan Relief">Relieve Maya</figcaption></figure>
-      <figure><div class="img-wrap"><img src="mayas_chicos.jpg" alt="Relieves Mayas" loading="lazy" decoding="async"></div><figcaption data-es="Relieves Mayas" data-en="Mayan Reliefs">Relieves Mayas</figcaption></figure>
-      <figure><div class="img-wrap"><img src="perfilindio_americano.jpg" alt="Indio Americano" loading="lazy" decoding="async"></div><figcaption data-es="Indio Americano" data-en="Native American">Indio Americano</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/carita_sonriente.jpg" alt="Carita Sonriente" loading="lazy" decoding="async"></div><figcaption data-es="Carita Sonriente" data-en="Smiling Face">Carita Sonriente</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/guardiana_maya.jpg" alt="Guardiana Maya" loading="lazy" decoding="async"></div><figcaption data-es="Guardiana Maya" data-en="Mayan Guardian">Guardiana Maya</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/museo_calen.jpg" alt="Calendario" loading="lazy" decoding="async"></div><figcaption data-es="Calendario" data-en="Calendar">Calendario</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/mayacarachico.jpg" alt="Relieve Maya" loading="lazy" decoding="async"></div><figcaption data-es="Relieve Maya" data-en="Mayan Relief">Relieve Maya</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/mediano_rey.jpg" alt="Rey Mediano" loading="lazy" decoding="async"></div><figcaption data-es="Rey Mediano" data-en="Medium King">Rey Mediano</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/inflablecatrina.jpg" alt="Catrina Inflable" loading="lazy" decoding="async"></div><figcaption data-es="Catrina Inflable" data-en="Inflatable Catrina">Catrina Inflable</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/expoc_biblioteca.jpg" alt="Exposición" loading="lazy" decoding="async"></div><figcaption data-es="Exposición" data-en="Exhibition">Exposición</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/kitsbien.jpg" alt="Kits Educativos" loading="lazy" decoding="async"></div><figcaption data-es="Kits Educativos" data-en="Educational Kits">Kits Educativos</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/mascara_papel.jpg" alt="Máscara de Papel" loading="lazy" decoding="async"></div><figcaption data-es="Máscara de Papel" data-en="Paper Mask">Máscara de Papel</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/mayasentado_chico.jpg" alt="Relieve Maya" loading="lazy" decoding="async"></div><figcaption data-es="Relieve Maya" data-en="Mayan Relief">Relieve Maya</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/mayas_chicos.jpg" alt="Relieves Mayas" loading="lazy" decoding="async"></div><figcaption data-es="Relieves Mayas" data-en="Mayan Reliefs">Relieves Mayas</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/perfilindio_americano.jpg" alt="Indio Americano" loading="lazy" decoding="async"></div><figcaption data-es="Indio Americano" data-en="Native American">Indio Americano</figcaption></figure>
     </div>
   </div>
 </section>
@@ -678,23 +623,14 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
     </div>
     <div class="reveal" style="max-width:840px;margin:0 auto 54px">
       <div class="video-shell">
-        <iframe data-es="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es&rel=0"
-                data-en="https://www.youtube-nocookie.com/embed/1Dbxeaacw-A?cc_load_policy=1&hl=en&cc_lang_pref=en&rel=0"
-                src="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es&rel=0"
-                title="Misiones"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="video-fallback">
-        <a href="https://www.youtube.com/watch?v=OtqDgy4953Q"
-           data-url-es="https://www.youtube.com/watch?v=OtqDgy4953Q"
-           data-url-en="https://www.youtube.com/watch?v=1Dbxeaacw-A"
-           target="_blank" rel="noopener noreferrer" data-es="Ver en YouTube ↗" data-en="Watch on YouTube ↗">Ver en YouTube ↗</a>
+        <iframe data-es="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es"
+                data-en="https://www.youtube-nocookie.com/embed/1Dbxeaacw-A?cc_load_policy=1&hl=en&cc_lang_pref=en"
+                src="https://www.youtube-nocookie.com/embed/OtqDgy4953Q?cc_load_policy=1&hl=es&cc_lang_pref=es"
+                title="Misiones" loading="lazy" allowfullscreen></iframe>
       </div>
     </div>
 
-    <div id="missions-accordion">
+    <div class="reveal" id="missions-accordion">
       <!-- Las misiones se construyen desde datos en el script -->
     </div>
   </div>
@@ -729,7 +665,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
     <div class="video-grid wide reveal" id="vivencia-videos"></div>
     <div class="cta-panel reveal">
       <svg class="greca" viewBox="0 0 120 12" aria-hidden="true" style="margin:0"><rect width="120" height="12" fill="url(#greca)"/></svg>
-      <h3 data-es="Experiencia Sensorial y Reflexiva" data-en="Sensory & Reflective Experience">Experiencia Sensorial y Reflexiva</h3>
+      <h3 data-es="Experiencia Sensorial y Reflexiva" data-en="Sensory &amp; Reflective Experience">Experiencia Sensorial y Reflexiva</h3>
       <p data-es="Sumérgete en la narrativa, la música precolonial y el modelado en arcilla viva para un aprendizaje integral." data-en="Immerse yourself in storytelling, pre-Columbian music, and live clay modeling for comprehensive learning.">Sumérgete en la narrativa, la música precolonial y el modelado en arcilla viva para un aprendizaje integral.</p>
       <a href="#contacto" class="btn-gold" data-es="Participar en una Vivencia" data-en="Join an Experience">Participar en una Vivencia</a>
     </div>
@@ -747,16 +683,16 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
       <p class="lead" style="margin-left:auto;margin-right:auto" data-es="Kits educativos, moldes y materiales artesanales disponibles." data-en="Educational kits, molds, and handcrafted materials available.">Kits educativos, moldes y materiales artesanales disponibles.</p>
     </div>
     <div class="gallery reveal">
-      <figure><div class="img-wrap"><img src="kits1.jpg" alt="Kit Educativo" loading="lazy" decoding="async"></div><figcaption data-es="Kit Educativo" data-en="Educational Kit">Kit Educativo</figcaption></figure>
-      <figure><div class="img-wrap"><img src="cera_Ameriind.jpg" alt="Molde Indio Americano" loading="lazy" decoding="async"></div><figcaption data-es="Molde Indio Amer." data-en="Native Amer. Mold">Molde Indio Amer.</figcaption></figure>
-      <figure><div class="img-wrap"><img src="cera_Arb.jpg" alt="Relieve Árbol" loading="lazy" decoding="async"></div><figcaption data-es="Relieve Árbol" data-en="Tree Relief">Relieve Árbol</figcaption></figure>
-      <figure><div class="img-wrap"><img src="cera_azte.jpg" alt="Relieve Azteca" loading="lazy" decoding="async"></div><figcaption data-es="Relieve Azteca" data-en="Aztec Relief">Relieve Azteca</figcaption></figure>
-      <figure><div class="img-wrap"><img src="cera_calLuna.jpg" alt="Calendario Luna" loading="lazy" decoding="async"></div><figcaption data-es="Calendario Luna" data-en="Moon Calendar">Calendario Luna</figcaption></figure>
-      <figure><div class="img-wrap"><img src="cera_cmaya.jpg" alt="Cultura Maya" loading="lazy" decoding="async"></div><figcaption data-es="Cultura Maya" data-en="Mayan Culture">Cultura Maya</figcaption></figure>
-      <figure><div class="img-wrap"><img src="cera_coyo.jpg" alt="Coyolxauhqui" loading="lazy" decoding="async"></div><figcaption data-es="Coyolxauhqui" data-en="Coyolxauhqui">Coyolxauhqui</figcaption></figure>
-      <figure><div class="img-wrap"><img src="cera_mayitsent.jpg" alt="Mayitsent" loading="lazy" decoding="async"></div><figcaption data-es="Mayitsent" data-en="Mayitsent">Mayitsent</figcaption></figure>
-      <figure><div class="img-wrap"><img src="cera_rey.jpg" alt="Relieve Rey" loading="lazy" decoding="async"></div><figcaption data-es="Relieve Rey" data-en="King Relief">Relieve Rey</figcaption></figure>
-      <figure><div class="img-wrap"><img src="cera_son.jpg" alt="Cerámica Sonriente" loading="lazy" decoding="async"></div><figcaption data-es="Cerámica Sonriente" data-en="Smiling Ceramic">Cerámica Sonriente</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/kits1.jpg" alt="Kit Educativo" loading="lazy" decoding="async"></div><figcaption data-es="Kit Educativo" data-en="Educational Kit">Kit Educativo</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/cera_Ameriind.jpg" alt="Molde Indio Americano" loading="lazy" decoding="async"></div><figcaption data-es="Molde Indio Amer." data-en="Native Amer. Mold">Molde Indio Amer.</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/cera_Arb.jpg" alt="Relieve Árbol" loading="lazy" decoding="async"></div><figcaption data-es="Relieve Árbol" data-en="Tree Relief">Relieve Árbol</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/cera_azte.jpg" alt="Relieve Azteca" loading="lazy" decoding="async"></div><figcaption data-es="Relieve Azteca" data-en="Aztec Relief">Relieve Azteca</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/cera_calLuna.jpg" alt="Calendario Luna" loading="lazy" decoding="async"></div><figcaption data-es="Calendario Luna" data-en="Moon Calendar">Calendario Luna</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/cera_cmaya.jpg" alt="Cultura Maya" loading="lazy" decoding="async"></div><figcaption data-es="Cultura Maya" data-en="Mayan Culture">Cultura Maya</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/cera_coyo.jpg" alt="Coyolxauhqui" loading="lazy" decoding="async"></div><figcaption data-es="Coyolxauhqui" data-en="Coyolxauhqui">Coyolxauhqui</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/cera_mayitsent.jpg" alt="Mayitsent" loading="lazy" decoding="async"></div><figcaption data-es="Mayitsent" data-en="Mayitsent">Mayitsent</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/cera_rey.jpg" alt="Relieve Rey" loading="lazy" decoding="async"></div><figcaption data-es="Relieve Rey" data-en="King Relief">Relieve Rey</figcaption></figure>
+      <figure><div class="img-wrap"><img src="img/cera_son.jpg" alt="Cerámica Sonriente" loading="lazy" decoding="async"></div><figcaption data-es="Cerámica Sonriente" data-en="Smiling Ceramic">Cerámica Sonriente</figcaption></figure>
     </div>
     <div class="reveal" style="text-align:center;margin-top:36px">
       <a href="#contacto" class="btn-ghost" data-es="Adquirir un kit" data-en="Get a kit">Adquirir un kit</a>
@@ -796,7 +732,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
           </div>
           <div class="form-actions">
             <button class="btn-cancel" type="button" id="btn-cerrar-formulario" data-es="Cancelar" data-en="Cancel">Cancelar</button>
-            <button class="btn-gold" type="submit" data-es="Abrir correo y enviar" data-en="Open mail & send">Abrir correo y enviar</button>
+            <button class="btn-gold" type="submit" data-es="Abrir correo y enviar" data-en="Open mail &amp; send">Abrir correo y enviar</button>
           </div>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
@@ -812,7 +748,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
       <span class="mini-title" data-es="Alianzas" data-en="Alliances">Alianzas</span>
       <h2 style="margin-top:14px" data-es="Gremios Aliados" data-en="Allied Guilds">Gremios Aliados</h2>
     </div>
-    <p class="guild-quote reveal" data-es=""Grandes historias requieren grandes alianzas. El Club Colibrí une raíces, identidades y el respeto por las tierras que hoy habitamos. Agradecemos a las escuelas, centros comunitarios y organizaciones que patrocinan y abren sus puertas para que niños y familias reconozcan su poder ancestral y honren su entorno."" data-en=""Great stories require great alliances. Club Colibrí connects roots, identities, and respect for the lands we inhabit today. We thank the schools, community centers, and organizations that sponsor and open their doors so children and families can recognize their ancestral power and honor their environment."">"Grandes historias requieren grandes alianzas. El Club Colibrí une raíces, identidades y el respeto por las tierras que hoy habitamos. Agradecemos a las escuelas, centros comunitarios y organizaciones que patrocinan y abren sus puertas para que niños y familias reconozcan su poder ancestral y honren su entorno."</p>
+    <p class="guild-quote reveal" data-es="&quot;Grandes historias requieren grandes alianzas. El Club Colibrí une raíces, identidades y el respeto por las tierras que hoy habitamos. Agradecemos a las escuelas, centros comunitarios y organizaciones que patrocinan y abren sus puertas para que niños y familias reconozcan su poder ancestral y honren su entorno.&quot;" data-en="&quot;Great stories require great alliances. Club Colibrí connects roots, identities, and respect for the lands we inhabit today. We thank the schools, community centers, and organizations that sponsor and open their doors so children and families can recognize their ancestral power and honor their environment.&quot;">"Grandes historias requieren grandes alianzas. El Club Colibrí une raíces, identidades y el respeto por las tierras que hoy habitamos. Agradecemos a las escuelas, centros comunitarios y organizaciones que patrocinan y abren sus puertas para que niños y familias reconozcan su poder ancestral y honren su entorno."</p>
 
     <div class="sanctuary reveal">
       <h3 data-es="¿Qué es un Santuario Aliado?" data-en="What is an Allied Sanctuary?">¿Qué es un Santuario Aliado?</h3>
@@ -851,7 +787,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
   <div class="footer-grid">
     <div>
       <div class="footer-brand">
-        <img src="lg-removebg-preview.png" alt="Logo Club Colibrí" width="44" height="44" loading="lazy">
+        <img src="img/lg-removebg-preview.png" alt="Logo Club Colibrí" width="44" height="44" loading="lazy">
         <span>Club Colibrí</span>
       </div>
       <p data-es="Un espacio virtual, interactivo e inclusivo donde el arte y la cultura despiertan la inteligencia emocional." data-en="A virtual, interactive, and inclusive space where art and culture awaken emotional intelligence.">Un espacio virtual, interactivo e inclusivo donde el arte y la cultura despiertan la inteligencia emocional.</p>
@@ -890,8 +826,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
 
 <script>
 /* ================= DATOS ================= */
-const YT = (id, lang) => `https://www.youtube-nocookie.com/embed/${id}?cc_load_policy=1&hl=${lang}&cc_lang_pref=${lang}&rel=0`;
-const YT_WATCH = (id) => `https://www.youtube.com/watch?v=${id}`;
+const YT = (id, lang) => `https://www.youtube-nocookie.com/embed/${id}?cc_load_policy=1&hl=${lang}&cc_lang_pref=${lang}`;
 
 const MISSIONS = [
   {
@@ -900,44 +835,21 @@ const MISSIONS = [
     sub: { es: 'Historias · Niveles 1–4', en: 'Stories · Levels 1–4' },
     intro: { es: 'JZ7CEx376UQ', en: 'eQX_woaSyD8' },
     levels: [
-      {
-        title: { es: 'Nivel 1: Historia Biológica', en: 'Level 1: Biological History' },
-        es: 'pzmE3b3XUuU',
-        en: 'UyNA4F6OxvE',
-        desc: {
-          es: 'Reconociendo que nuestra diversidad biológica está bellamente ligada: de forma universal e igualitaria.',
-          en: 'Recognizing that our biological diversity is beautifully linked: universally and equally.'
-        }
-      },
-      {
-        title: { es: 'Nivel 2: Historia Cultural', en: 'Level 2: Cultural History' },
-        es: 'ZatXSkgObXU',
-        en: 'BqmQSgwPvtQ',
-        desc: {
-          es: 'Conectamos con el legado de las naciones originarias de Norteamérica (Native Americans) y las civilizaciones prehispánicas para valorar el patrimonio de la tierra que habitamos.',
-          en: 'We connect with the legacy of the original nations of North America (Native Americans) and pre-Hispanic civilizations to value the heritage of the land we inhabit.'
-        }
-      },
-      {
-        title: { es: 'Nivel 3: Historia Familiar', en: 'Level 3: Family History' },
-        es: 'qLGJobG_atc',
-        en: 'E38TBS7mjJI',
-        desc: {
-          es: 'Fomentamos el diálogo en el hogar y preservamos las hermosas raíces que nos transmiten nuestros padres y abuelos.',
-          en: 'We foster dialogue at home and preserve the beautiful roots transmitted by our parents and grandparents.'
-        }
-      },
-      {
-        title: { es: 'Nivel 4: Historia Personal', en: 'Level 4: Personal History' },
-        es: 'ZeNbY8yWT9o',
-        en: 'X2xAvGmPqps',
-        desc: {
-          es: 'Comprendemos el legado de nuestros antepasados, conectando con nuestras propias emociones y rompiendo paradigmas para ser una mejor versión y dejar una huella local.',
-          en: 'We understand the legacy of our ancestors, connecting with our own emotions and breaking paradigms to become a better version of ourselves and leave a local mark.'
-        }
-      }
+      { es: 'pzmE3b3XUuU', en: 'UyNA4F6OxvE' },
+      { es: 'ZatXSkgObXU', en: 'BqmQSgwPvtQ' },
+      { es: 'qLGJobG_atc', en: 'E38TBS7mjJI' },
+      { es: 'ZeNbY8yWT9o', en: 'X2xAvGmPqps' }
     ],
-    stories: null
+    stories: [
+      { title: { es: 'Historia Biológica', en: 'Biological History' }, es: '-KY236gVIpU', en: 'nLu73hfF8yg',
+        desc: { es: 'Reconociendo que nuestra diversidad biológica está bellamente ligada: de forma universal e igualitaria.', en: 'Recognizing that our biological diversity is beautifully linked: universally and equally.' } },
+      { title: { es: 'Historia Cultural', en: 'Cultural History' }, es: 'FZO7w7Y_pVM', en: 'K_Ho9JprlCQ',
+        desc: { es: 'Conectamos con el legado de las naciones originarias de Norteamérica (Native Americans) y las civilizaciones prehispánicas para valorar el patrimonio de la tierra que habitamos.', en: 'We connect with the legacy of the original nations of North America (Native Americans) and pre-Hispanic civilizations to value the heritage of the land we inhabit.' } },
+      { title: { es: 'Historia Familiar', en: 'Family History' }, es: '7JhTOmi05nY', en: 'rwoM3YCc76g',
+        desc: { es: 'Fomentamos el diálogo en el hogar y preservamos las hermosas raíces que nos transmiten nuestros padres y abuelos.', en: 'We foster dialogue at home and preserve the beautiful roots transmitted by our parents and grandparents.' } },
+      { title: { es: 'Historia Personal', en: 'Personal History' }, es: 'lHir7eBFFkI', en: 'SEVpjKsdzl4',
+        desc: { es: 'Comprendemos el legado de nuestros antepasados, conectando con nuestras propias emociones y rompiendo paradigmas para ser una mejor versión y dejar una huella local.', en: 'We understand the legacy of our ancestors, connecting with our own emotions and breaking paradigms to become a better version of ourselves and leave a local mark.' } }
+    ]
   },
   {
     num: 'II',
@@ -1005,21 +917,11 @@ function videoCardHTML(o) {
     ? `<h4 data-es="${o.title.es}" data-en="${o.title.en}">${o.title.es}</h4>` : '';
   const desc = o.desc
     ? `<p class="desc" data-es="${o.desc.es}" data-en="${o.desc.en}">${o.desc.es}</p>` : '';
-  const safeTitle = (o.title ? o.title.es : 'Video').replace(/"/g, '"');
   return `<div class="video-card">
     ${eyebrow}${title}
     <div class="video-shell">
       <iframe data-es="${YT(o.es, 'es')}" data-en="${YT(o.en, 'en')}" src="${YT(o.es, 'es')}"
-        title="${safeTitle}"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        loading="lazy" allowfullscreen></iframe>
-    </div>
-    <div class="video-fallback">
-      <a href="${YT_WATCH(o.es)}"
-         data-url-es="${YT_WATCH(o.es)}"
-         data-url-en="${YT_WATCH(o.en)}"
-         target="_blank" rel="noopener noreferrer" data-es="Ver en YouTube ↗" data-en="Watch on YouTube ↗">Ver en YouTube ↗</a>
+        title="${o.title ? o.title.es : 'Video'}" loading="lazy" allowfullscreen></iframe>
     </div>${desc}</div>`;
 }
 
@@ -1044,9 +946,7 @@ function renderMissions() {
       const levelCards = m.levels.map((l, i) => videoCardHTML({
         eyebrow: { es: `${m.name.es.toUpperCase()}`, en: `${m.name.en.toUpperCase()}` },
         title: l.title || { es: `Nivel ${i + 1}`, en: `Level ${i + 1}` },
-        es: l.es,
-        en: l.en,
-        desc: l.desc
+        es: l.es, en: l.en
       })).join('');
       let extra = '';
       if (m.extra) {
@@ -1074,7 +974,7 @@ function renderMissions() {
         </span>
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
-      <div class="mission-body"><div class="mission-body-inner"><div class="mission-content">${body}</div></div></div>
+      <div class="mission-body"><div class="mission-content">${body}</div></div>
     </div>`;
   }).join('');
 
@@ -1114,10 +1014,6 @@ function cambiarIdioma() {
     if (!val) return;
     if (el.tagName === 'IFRAME') el.src = val;
     else el.textContent = val;
-  });
-  document.querySelectorAll('.video-fallback a[data-url-es]').forEach(link => {
-    const targetUrl = link.getAttribute(`data-url-${idiomaActual}`);
-    if (targetUrl) link.href = targetUrl;
   });
 }
 document.getElementById('btn-idioma').addEventListener('click', cambiarIdioma);
@@ -1210,7 +1106,7 @@ document.getElementById('form-contacto').addEventListener('submit', e => {
 });
 </script>
 </body>
-</html> 
+</html>
 
 
 
