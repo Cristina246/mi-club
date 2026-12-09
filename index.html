@@ -298,71 +298,182 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
 }
 
 /* ============ MISIONES / ACORDEÓN (FIX MÓVIL) ============ */
-.mission{border-top:1px solid var(--line)}
-.mission:last-of-type{border-bottom:1px solid var(--line)}
-.mission-head{
-  width:100%;display:flex;align-items:center;gap:20px;
-  background:transparent;border:none;
-  padding:26px 6px;text-align:left;color:var(--marine);
-  transition:background .25s ease;
-  min-height:44px;
+.mission {
+  border-top: 1px solid var(--line);
 }
-.mission-head:hover{background:rgba(206,168,78,.08)}
-.mission-num{
-  font-family:var(--serif);font-size:1.7rem;color:var(--gold);
-  min-width:44px;text-align:center;
-}
-.mission-title{flex:1}
-.mission-title h3{margin:0}
-.mission-title .mission-sub{
-  font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--gold-deep);font-weight:600;
-}
-.chevron{
-  flex:none;width:22px;height:22px;color:var(--gold);
-  transition:transform .3s ease;
-}
-.mission.open .chevron{transform:rotate(180deg)}
 
-.mission-body{
-  display:grid;
-  grid-template-rows:0fr;
-  transition:grid-template-rows .4s ease;
+.mission:last-of-type {
+  border-bottom: 1px solid var(--line);
 }
-.mission.open .mission-body{
-  grid-template-rows:1fr;
+
+.mission-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: transparent;
+  border: none;
+  padding: 26px 6px;
+  text-align: left;
+  color: var(--marine);
+  transition: background 0.25s ease;
+  min-height: 44px;
+  cursor: pointer;
 }
-.mission-body-inner{
-  overflow:hidden;
-  min-height:0;
+
+.mission-head:hover {
+  background: rgba(206, 168, 78, 0.08);
 }
-.mission.open .mission-body-inner{
-  overflow:visible;
+
+.mission-num {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  color: var(--gold);
+  min-width: 44px;
+  text-align: center;
 }
-.mission-content{
-  padding:0 6px;
-  display:flex;flex-direction:column;gap:34px;
-  opacity:0;
-  transition:opacity .3s ease,padding .35s ease;
+
+.mission-title {
+  flex: 1;
 }
-.mission.open .mission-content{
-  padding:8px 6px 40px;
-  opacity:1;
+
+.mission-title h3 {
+  margin: 0;
 }
-.soon-tile{
-  border:1.5px dashed rgba(206,168,78,.65);
-  background:rgba(206,168,78,.06);
-  padding:56px 24px;text-align:center;
-  display:flex;flex-direction:column;align-items:center;gap:14px;
+
+.mission-title .mission-sub {
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  font-weight: 600;
 }
-.soon-tile h4{color:var(--gold-deep)}
-.mission-divider{
-  display:flex;align-items:center;gap:18px;
-  color:var(--gold-deep);font-size:.78rem;font-weight:600;
-  letter-spacing:.22em;text-transform:uppercase;
+
+.chevron {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--gold);
+  transition: transform 0.3s ease;
 }
-.mission-divider::before,.mission-divider::after{
-  content:"";flex:1;height:1px;background:var(--line);
+
+.mission.open .chevron {
+  transform: rotate(180deg);
+}
+
+.mission-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+
+.mission.open .mission-body {
+  grid-template-rows: 1fr;
+}
+
+.mission-body-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.mission.open .mission-body-inner {
+  overflow: visible;
+}
+
+.mission-content {
+  padding: 0 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  opacity: 0;
+  transition: opacity 0.3s ease, padding 0.35s ease;
+}
+
+.mission.open .mission-content {
+  padding: 8px 6px 40px;
+  opacity: 1;
+}
+
+.soon-tile {
+  border: 1.5px dashed rgba(206, 168, 78, 0.65);
+  background: rgba(206, 168, 78, 0.06);
+  padding: 56px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.soon-tile h4 {
+  color: var(--gold-deep);
+}
+
+.mission-divider {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--gold-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.mission-divider::before,
+.mission-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* Parejas intercaladas: Nivel + Historia (ES / EN) */
+.mission-content .video-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.mission-content .video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mission-content .video-card .eyebrow,
+.mission-content .video-card [class*="eyebrow"] {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  font-weight: 600;
+}
+
+.mission-content .video-card p,
+.mission-content .video-card .desc,
+.mission-content .video-card [class*="desc"] {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .mission-head {
+    gap: 12px;
+    padding: 20px 4px;
+  }
+
+  .mission-num {
+    font-size: 1.4rem;
+    min-width: 34px;
+  }
+
+  .mission-divider {
+    gap: 10px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+  }
 }
 
 /* ============ VIVENCIA CTA ============ */
