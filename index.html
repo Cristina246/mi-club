@@ -986,17 +986,6 @@ const MISSIONS = [
   }
 ];
 
-const UPCOMING = [
-  { title: { es: 'Calaveritas Mexicanas', en: 'Mexican Calaveritas' }, es: 'pWDcQrQ_hHM', en: '1jFaaNhDYiI' },
-  { title: { es: 'Vídeo Clase Día de Muertos', en: 'Day of the Dead Class Video' }, es: 'ftN3IMkelao', en: 'RMJtxaNd9L0' }
-];
-const UPCOMING_SINGLE = { title: { es: 'Clase Calaveritas', en: 'Calaveritas Class' }, es: 'GtbxB1k-vKg', en: 'RMJtxaNd9L0' };
-
-const VIVENCIA = [
-  { title: { es: 'Presentación General', en: 'General Presentation' }, es: 'a0eZ9W9HoSk', en: 'a0eZ9W9HoSk' },
-  { title: { es: 'Tecnología y Emoción 1', en: 'Technology and Emotion 1' }, es: 'jqS8hOGPBTw', en: 'jqS8hOGPBTw' }
-];
-
 /* ================= RENDER ================= */
 function videoCardHTML(o) {
   const eyebrow = o.eyebrow
@@ -1041,14 +1030,13 @@ function renderMissions() {
           es: m.intro.es, en: m.intro.en
         })}
       </div>`;
-      const levelCards = m.levels.map((l, i) => videoCardHTML({
-        eyebrow: { es: `${m.name.es.toUpperCase()}`, en: `${m.name.en.toUpperCase()}` },
-        title: l.title || { es: `Nivel ${i + 1}`, en: `Level ${i + 1}` },
-        es: l.es,
-        en: l.en,
-        desc: l.desc
-      })).join('');
-      let extra = '';
+     const levelCards = m.levels.map((l, i) => videoCardHTML({
+  eyebrow: { es: `${m.name.es.toUpperCase()}`, en: `${m.name.en.toUpperCase()}` },
+  title: l.title || { es: `Nivel ${i + 1}`, en: `Level ${i + 1}` },
+  es: l.es,
+  en: l.en,
+  desc: l.desc
+})).join('');
       if (m.extra) {
         extra = `<div style="max-width:800px;margin:0 auto;width:100%">
           ${videoCardHTML({ eyebrow: { es: m.name.es.toUpperCase(), en: m.name.en.toUpperCase() }, title: m.extra.label, es: m.extra.es, en: m.extra.en })}
