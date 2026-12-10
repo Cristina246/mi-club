@@ -901,39 +901,59 @@ const MISSIONS = [
     intro: { es: 'JZ7CEx376UQ', en: 'eQX_woaSyD8' },
     levels: [
       {
-        title: { es: 'Nivel 1: Historia Biológica', en: 'Level 1: Biological History' },
+        levelTitle: { es: 'Nivel 1', en: 'Level 1' },
         es: 'pzmE3b3XUuU',
         en: 'UyNA4F6OxvE',
-        desc: {
-          es: 'Reconociendo que nuestra diversidad biológica está bellamente ligada: de forma universal e igualitaria.',
-          en: 'Recognizing that our biological diversity is beautifully linked: universally and equally.'
+        story: {
+          title: { es: 'Nivel 1: Historia Biológica', en: 'Level 1: Biological History' },
+          es: '-KY236gVIpU',
+          en: 'nLu73hfF8yg',
+          desc: {
+            es: 'Reconociendo que nuestra diversidad biológica está bellamente ligada: de forma universal e igualitaria.',
+            en: 'Recognizing that our biological diversity is beautifully linked: universally and equally.'
+          }
         }
       },
       {
-        title: { es: 'Nivel 2: Historia Cultural', en: 'Level 2: Cultural History' },
+        levelTitle: { es: 'Nivel 2', en: 'Level 2' },
         es: 'ZatXSkgObXU',
         en: 'BqmQSgwPvtQ',
-        desc: {
-          es: 'Conectamos con el legado de las naciones originarias de Norteamérica (Native Americans) y las civilizaciones prehispánicas para valorar el patrimonio de la tierra que habitamos.',
-          en: 'We connect with the legacy of the original nations of North America (Native Americans) and pre-Hispanic civilizations to value the heritage of the land we inhabit.'
+        story: {
+          title: { es: 'Nivel 2: Historia Cultural', en: 'Level 2: Cultural History' },
+          es: 'FZO7w7Y_pVM',
+          en: 'K_Ho9JprlCQ',
+          desc: {
+            es: 'Conectamos con el legado de las naciones originarias de Norteamérica (Native Americans) y las civilizaciones prehispánicas para valorar el patrimonio de la tierra que habitamos.',
+            en: 'We connect with the legacy of the original nations of North America (Native Americans) and pre-Hispanic civilizations to value the heritage of the land we inhabit.'
+          }
         }
       },
       {
-        title: { es: 'Nivel 3: Historia Familiar', en: 'Level 3: Family History' },
+        levelTitle: { es: 'Nivel 3', en: 'Level 3' },
         es: 'qLGJobG_atc',
         en: 'E38TBS7mjJI',
-        desc: {
-          es: 'Fomentamos el diálogo en el hogar y preservamos las hermosas raíces que nos transmiten nuestros padres y abuelos.',
-          en: 'We foster dialogue at home and preserve the beautiful roots transmitted by our parents and grandparents.'
+        story: {
+          title: { es: 'Nivel 3: Historia Familiar', en: 'Level 3: Family History' },
+          es: '7JhTOmi05nY',
+          en: 'rwoM3YCc76g',
+          desc: {
+            es: 'Fomentamos el diálogo en el hogar y preservamos las hermosas raíces que nos transmiten nuestros padres y abuelos.',
+            en: 'We foster dialogue at home and preserve the beautiful roots transmitted by our parents and grandparents.'
+          }
         }
       },
       {
-        title: { es: 'Nivel 4: Historia Personal', en: 'Level 4: Personal History' },
+        levelTitle: { es: 'Nivel 4', en: 'Level 4' },
         es: 'ZeNbY8yWT9o',
         en: 'X2xAvGmPqps',
-        desc: {
-          es: 'Comprendemos el legado de nuestros antepasados, conectando con nuestras propias emociones y rompiendo paradigmas para ser una mejor versión y dejar una huella local.',
-          en: 'We understand the legacy of our ancestors, connecting with our own emotions and breaking paradigms to become a better version of ourselves and leave a local mark.'
+        story: {
+          title: { es: 'Nivel 4: Historia Personal', en: 'Level 4: Personal History' },
+          es: 'lHir7eBFFkI',
+          en: 'SEVpjKsdzl4',
+          desc: {
+            es: 'Comprendemos el legado de nuestros antepasados, conectando con nuestras propias emociones y rompiendo paradigmas para ser una mejor versión y dejar una huella local.',
+            en: 'We understand the legacy of our ancestors, connecting with our own emotions and breaking paradigms to become a better version of ourselves and leave a local mark.'
+          }
         }
       }
     ],
@@ -986,32 +1006,6 @@ const MISSIONS = [
   }
 ];
 
-/* ================= RENDER ================= */
-function videoCardHTML(o) {
-  const eyebrow = o.eyebrow
-    ? `<span class="eyebrow" data-es="${o.eyebrow.es}" data-en="${o.eyebrow.en}">${o.eyebrow.es}</span>` : '';
-  const title = o.title
-    ? `<h4 data-es="${o.title.es}" data-en="${o.title.en}">${o.title.es}</h4>` : '';
-  const desc = o.desc
-    ? `<p class="desc" data-es="${o.desc.es}" data-en="${o.desc.en}">${o.desc.es}</p>` : '';
-  const safeTitle = (o.title ? o.title.es : 'Video').replace(/"/g, '"');
-  return `<div class="video-card">
-    ${eyebrow}${title}
-    <div class="video-shell">
-      <iframe data-es="${YT(o.es, 'es')}" data-en="${YT(o.en, 'en')}" src="${YT(o.es, 'es')}"
-        title="${safeTitle}"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        loading="lazy" allowfullscreen></iframe>
-    </div>
-    <div class="video-fallback">
-      <a href="${YT_WATCH(o.es)}"
-         data-url-es="${YT_WATCH(o.es)}"
-         data-url-en="${YT_WATCH(o.en)}"
-         target="_blank" rel="noopener noreferrer" data-es="Ver en YouTube ↗" data-en="Watch on YouTube ↗">Ver en YouTube ↗</a>
-    </div>${desc}</div>`;
-}
-
 function renderMissions() {
   const wrap = document.getElementById('missions-accordion');
   wrap.innerHTML = MISSIONS.map((m, idx) => {
@@ -1030,28 +1024,35 @@ function renderMissions() {
           es: m.intro.es, en: m.intro.en
         })}
       </div>`;
-     const levelCards = m.levels.map((l, i) => videoCardHTML({
-  eyebrow: { es: `${m.name.es.toUpperCase()}`, en: `${m.name.en.toUpperCase()}` },
-  title: l.title || { es: `Nivel ${i + 1}`, en: `Level ${i + 1}` },
-  es: l.es,
-  en: l.en,
-  desc: l.desc
-})).join('');
+
+      const levelCards = m.levels.map((l, i) => {
+        const lvCard = videoCardHTML({
+          eyebrow: { es: `${m.name.es.toUpperCase()}`, en: `${m.name.en.toUpperCase()}` },
+          title: l.levelTitle || l.title || { es: `Nivel ${i + 1}`, en: `Level ${i + 1}` },
+          es: l.es,
+          en: l.en
+        });
+        if (l.story) {
+          const stCard = videoCardHTML({
+            eyebrow: { es: `${m.name.es.toUpperCase()} · HISTORIA`, en: `${m.name.en.toUpperCase()} · STORY` },
+            title: l.story.title,
+            es: l.story.es,
+            en: l.story.en,
+            desc: l.story.desc
+          });
+          return `${lvCard}${stCard}`;
+        }
+        return lvCard;
+      }).join('');
+
+      let extra = '';
       if (m.extra) {
         extra = `<div style="max-width:800px;margin:0 auto;width:100%">
           ${videoCardHTML({ eyebrow: { es: m.name.es.toUpperCase(), en: m.name.en.toUpperCase() }, title: m.extra.label, es: m.extra.es, en: m.extra.en })}
         </div>`;
       }
-      let stories = '';
-      if (m.stories) {
-        stories = `<div class="mission-divider"><span data-es="Historias" data-en="Stories">Historias</span></div>
-        <div class="video-grid">${m.stories.map(s => videoCardHTML({
-          eyebrow: { es: `HISTORIA · ${s.title.es.toUpperCase()}`, en: `STORY · ${s.title.en.toUpperCase()}` },
-          title: s.title, es: s.es, en: s.en, desc: s.desc
-        })).join('')}</div>`;
-      }
-      const lvDivider = `<div class="mission-divider"><span data-es="Niveles" data-en="Levels">Niveles</span></div>`;
-      body = `${intro}${lvDivider}<div class="video-grid">${levelCards}</div>${extra}${stories}`;
+      const lvDivider = `<div class="mission-divider"><span data-es="Niveles e Historias" data-en="Levels & Stories">Niveles e Historias</span></div>`;
+      body = `${intro}${lvDivider}<div class="video-grid">${levelCards}</div>${extra}`;
     }
     return `<div class="mission${idx === 0 ? ' open' : ''}">
       <button class="mission-head" type="button" aria-expanded="${idx === 0}">
@@ -1082,7 +1083,7 @@ function renderMissions() {
   });
 }
 
-function renderVideoGroups() {
+  function renderVideoGroups() {
   document.getElementById('upcoming-videos').innerHTML = UPCOMING.map(v => videoCardHTML({ title: v.title, es: v.es, en: v.en })).join('');
   document.getElementById('upcoming-single').innerHTML = videoCardHTML({ title: UPCOMING_SINGLE.title, es: UPCOMING_SINGLE.es, en: UPCOMING_SINGLE.en });
   document.getElementById('vivencia-videos').innerHTML = VIVENCIA.map(v => videoCardHTML({ title: v.title, es: v.es, en: v.en })).join('');
