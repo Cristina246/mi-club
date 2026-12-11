@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html y lang="es">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -180,6 +180,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
 }
 .mobile-menu a:hover{color:var(--gold)}
 
+
 /* ============ HERO ============ */
 .hero{
   min-height:100dvh;
@@ -297,6 +298,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
   padding:10px 4px 4px;font-weight:400;letter-spacing:.04em;
 }
 
+
 /* ============ MISIONES / ACORDEÓN ============ */
 .mission{border-top:1px solid var(--line)}
 .mission:last-of-type{border-bottom:1px solid var(--line)}
@@ -395,6 +397,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
 }
 .form-status{margin-top:16px;font-weight:600;color:#2e7d32;display:none}
 
+
 /* ============ GREMIOS ============ */
 .guild-quote{
   font-family:var(--serif);font-style:italic;
@@ -446,7 +449,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
   border-top:1px solid rgba(232,226,213,.15);
   font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 }
-
+  
 /* ============ LIGHTBOX ============ */
 .lightbox{
   position:fixed;inset:0;z-index:200;
@@ -675,6 +678,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
       </div>
     </div>
 
+
     <div class="reveal" id="missions-accordion">
       <!-- Las misiones se construyen desde datos en el script -->
     </div>
@@ -795,6 +799,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
     </div>
     <p class="guild-quote reveal" data-es="&quot;Grandes historias requieren grandes alianzas. El Club Colibrí une raíces, identidades y el respeto por las tierras que hoy habitamos. Agradecemos a las escuelas, centros comunitarios y organizaciones que patrocinan y abren sus puertas para que niños y familias reconozcan su poder ancestral y honren su entorno.&quot;" data-en="&quot;Great stories require great alliances. Club Colibrí connects roots, identities, and respect for the lands we inhabit today. We thank the schools, community centers, and organizations that sponsor and open their doors so children and families can recognize their ancestral power and honor their environment.&quot;">"Grandes historias requieren grandes alianzas. El Club Colibrí une raíces, identidades y el respeto por las tierras que hoy habitamos. Agradecemos a las escuelas, centros comunitarios y organizaciones que patrocinan y abren sus puertas para que niños y familias reconozcan su poder ancestral y honren su entorno."</p>
 
+
     <div class="sanctuary reveal">
       <h3 data-es="¿Qué es un Santuario Aliado?" data-en="What is an Allied Sanctuary?">¿Qué es un Santuario Aliado?</h3>
       <p data-es="Es una institución educativa o comunitaria que impulsa el orgullo cultural, la inteligencia emocional y el respeto a la tierra a través de nuestras misiones artísticas." data-en="It is an educational or community institution that promotes cultural pride, emotional intelligence, and respect for the land through our artistic missions.">Es una institución educativa o comunitaria que impulsa el orgullo cultural, la inteligencia emocional y el respeto a la tierra a través de nuestras misiones artísticas.</p>
@@ -869,10 +874,12 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
   </figure>
 </div>
 
+
 <script>
 /* ================= DATOS ================= */
-const YT = (id, lang) => `https://www.youtube-nocookie.com/embed/${id}?cc_load_policy=1&hl=${lang}&cc_lang_pref=${lang}&rel=0`;
+const YT = (id, lang) => `https://www.youtube-nocookie.com/embed/id?ccloadpolicy=1&hl={lang}&cc_lang_pref=${lang}&rel=0`;
 const YT_WATCH = (id) => `https://www.youtube.com/watch?v=${id}`;
+
 
 const MISSIONS = [
   {
@@ -958,16 +965,16 @@ const VIVENCIA = [
 /* ================= RENDER ================= */
 function videoCardHTML(o) {
   const eyebrow = o.eyebrow
-    ? `<span class="eyebrow" data-es="${o.eyebrow.es}" data-en="${o.eyebrow.en}">${o.eyebrow.es}</span>` : '';
+    ? `<span class="eyebrow" data-es="o.eyebrow.es"data-en="{o.eyebrow.en}">${o.eyebrow.es}</span>` : '';
   const title = o.title
-    ? `<h4 data-es="${o.title.es}" data-en="${o.title.en}">${o.title.es}</h4>` : '';
+    ? `<h4 data-es="o.title.es"data-en="{o.title.en}">${o.title.es}</h4>` : '';
   const desc = o.desc
-    ? `<p class="desc" data-es="${o.desc.es}" data-en="${o.desc.en}">${o.desc.es}</p>` : '';
+    ? `<p class="desc" data-es="o.desc.es"data-en="{o.desc.en}">${o.desc.es}</p>` : '';
   const safeTitle = (o.title ? o.title.es : 'Video').replace(/"/g, '&quot;');
   return `<div class="video-card">
-    ${eyebrow}${title}
+    eyebrow{title}
     <div class="video-shell">
-      <iframe data-es="${YT(o.es, 'es')}" data-en="${YT(o.en, 'en')}" src="${YT(o.es, 'es')}"
+      <iframe data-es="YT(o.es,'es')"data-en="{YT(o.en, 'en')}" src="${YT(o.es, 'es')}"
         title="${safeTitle}"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
@@ -1000,7 +1007,7 @@ function renderMissions() {
         })}
       </div>`;
       const levelCards = m.levels.map((l, i) => videoCardHTML({
-        eyebrow: { es: `${m.name.es.toUpperCase()}`, en: `${m.name.en.toUpperCase()}` },
+        eyebrow: { es: `m.name.es.toUpperCase()`,en:`{m.name.en.toUpperCase()}` },
         title: l.title || { es: `Nivel ${i + 1}`, en: `Level ${i + 1}` },
         es: l.es, en: l.en
       })).join('');
@@ -1019,14 +1026,14 @@ function renderMissions() {
         })).join('')}</div>`;
       }
       const lvDivider = `<div class="mission-divider"><span data-es="Niveles" data-en="Levels">Niveles</span></div>`;
-      body = `${intro}${lvDivider}<div class="video-grid">${levelCards}</div>${extra}${stories}`;
+      body = `intro{lvDivider}<div class="video-grid">levelCards</div>{extra}${stories}`;
     }
     return `<div class="mission${idx === 0 ? ' open' : ''}">
       <button class="mission-head" type="button" aria-expanded="${idx === 0}">
         <span class="mission-num" aria-hidden="true">${m.num}</span>
         <span class="mission-title">
-          <span class="mission-sub" data-es="${m.sub.es}" data-en="${m.sub.en}">${m.sub.es}</span>
-          <h3 data-es="${m.name.es}" data-en="${m.name.en}">${m.name.es}</h3>
+          <span class="mission-sub" data-es="m.sub.es"data-en="{m.sub.en}">${m.sub.es}</span>
+          <h3 data-es="m.name.es"data-en="{m.name.en}">${m.name.es}</h3>
         </span>
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
@@ -1050,12 +1057,12 @@ function renderMissions() {
   });
 }
 
+
 function renderVideoGroups() {
   document.getElementById('upcoming-videos').innerHTML = UPCOMING.map(v => videoCardHTML({ title: v.title, es: v.es, en: v.en })).join('');
   document.getElementById('upcoming-single').innerHTML = videoCardHTML({ title: UPCOMING_SINGLE.title, es: UPCOMING_SINGLE.es, en: UPCOMING_SINGLE.en });
   document.getElementById('vivencia-videos').innerHTML = VIVENCIA.map(v => videoCardHTML({ title: v.title, es: v.es, en: v.en })).join('');
 }
-
 renderMissions();
 renderVideoGroups();
 
@@ -1162,7 +1169,7 @@ document.getElementById('form-contacto').addEventListener('submit', e => {
     ? 'Abriendo tu correo con el mensaje listo para enviar…'
     : 'Opening your email app with the message ready to send…';
   status.style.display = 'block';
-  window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:EMAIL?subject={subject}&body=${body}`;
 });
 </script>
 </body>
@@ -1223,6 +1230,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .section-dark{background:var(--marine);color:#e8e2d5}
 .section-dark h2,.section-dark h3{color:var(--cream)}
 
+
 /* ============ MINI-TITLE + GRECA ============ */
 .mini-title{
   display:inline-flex;align-items:center;gap:16px;
@@ -1273,6 +1281,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
   min-height:44px;
 }
 .link-more:hover{border-color:var(--gold-deep);gap:14px}
+
 
 /* ============ HEADER / NAV ============ */
 .site-header{
@@ -1647,7 +1656,4 @@ section{scroll-margin-top:calc(var(--nav-h) + 8px)}
 </style>
 </head>
 <body>
-
-
-      
 
